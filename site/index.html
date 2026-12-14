@@ -84,8 +84,14 @@
   .waitlist.dark { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
   .waitlist.dark input { color: #FFFFFF; }
   .waitlist.dark input::placeholder { color: #FFFFFF; }
-  .status { min-height: 26px; margin: 12px 0 0; font-size: 16px; font-weight: 500; }
-  .dark-section .status { color: #FFFFFF; }
+  /* Confirmation pill right below the form: fades in, then out after 3s */
+  .status { display: flex; justify-content: center; min-height: 52px; margin: 14px 0 0; }
+  .status span { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: var(--ink); border-radius: 999px;
+    padding: 10px 20px 10px 12px; font-size: 16px; font-weight: 500; box-shadow: 0 12px 40px rgba(67,66,63,.18);
+    opacity: 0; transform: translateY(-4px); transition: opacity .6s ease, transform .6s ease; }
+  .status span.show { opacity: 1; transform: none; }
+  .status span:not(.ok) { padding-left: 20px; }
+  .status svg { width: 22px; height: 22px; flex: none; }
 
   /* Phones */
   .phone { border-radius: 40px; background: #1A1A19; padding: 8px; box-shadow: 0 30px 80px rgba(67,66,63,.22); }
