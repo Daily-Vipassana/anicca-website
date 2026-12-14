@@ -105,6 +105,15 @@
   .feature h2 { font-size: 22px; font-weight: 600; margin: 22px 0 4px; }
   .feature p { font-size: 17px; margin: 0; }
 
+  /* Anicca: meaning, with a pronunciation button */
+  .meaning { background: linear-gradient(180deg, var(--bg) 0%, #FFFFFF 100%); padding: 20px 20px 40px; text-align: center; }
+  .meaning h2 { font-size: clamp(44px, 6vw, 56px); font-weight: 600; line-height: 1.1; margin: 0; }
+  .meaning .say { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; margin-top: 12px; }
+  .meaning .say button { width: 40px; height: 40px; border-radius: 20px; border: 1.5px solid var(--ink); background: #FFFFFF; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .meaning .say button svg { width: 18px; height: 18px; }
+  .meaning p { font-size: clamp(19px, 2.4vw, 22px); line-height: 1.6; max-width: 760px; margin: 32px auto 0; }
+
   /* Open source */
   .open { background: #FFFFFF; padding: 120px 20px; text-align: center; }
   .open h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 600; margin: 0 0 28px; line-height: 1.25; }
@@ -190,6 +199,18 @@
     </div>
   </section>
 
+  <section class="meaning" aria-labelledby="anicca">
+    <h2 id="anicca">Anicca</h2>
+    <div class="say">
+      <span lang="pi">अनिच्च · impermanence</span>
+      <button type="button" data-say aria-label="Hear how to say Anicca" title="Hear how to say Anicca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <audio data-say-audio src="assets/anicca.mp3" preload="none"></audio>
+    </div>
+    <p>Everything that arises, passes away<br>In Vipassana, we observe this truth within ourselves</p>
+  </section>
+
   <section class="open">
     <h2>Free and open source</h2>
     <a class="btn-outline" href="https://github.com/Daily-Vipassana">
@@ -219,5 +240,13 @@
 </footer>
 
 <script src="waitlist.js" defer></script>
+<script>
+  // Pronunciation of "Anicca"
+  document.querySelector("[data-say]").addEventListener("click", () => {
+    const a = document.querySelector("[data-say-audio]");
+    a.currentTime = 0;
+    a.play();
+  });
+</script>
 </body>
 </html>
