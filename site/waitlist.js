@@ -10,6 +10,22 @@ const WAITLIST = {
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TICK =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#22A35A"/>' +
+  '<path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// One short line in a soft pill under the form; fades away after 3 seconds.
+function show(status, text, ok) {
+  status.innerHTML = "";
+  const pill = document.createElement("span");
+  pill.className = ok ? "ok" : "";
+  pill.innerHTML = ok ? TICK : "";
+  pill.append(text);
+  status.append(pill);
+  requestAnimationFrame(() => pill.classList.add("show"));
+  clearTimeout(status.timer);
+  status.timer = setTimeout(() => pill.classList.remove("show"), 3000);
+}
 
 for (const form of document.querySelectorAll("[data-waitlist]")) {
   const status = form.nextElementSibling;
@@ -20,12 +36,8 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
     event.preventDefault();
     const email = input.value.trim();
     if (!EMAIL.test(email)) {
-      status.textContent = "Please enter a valid email address";
+      show(status, "Please enter a valid email address", false);
       input.focus();
-      return;
-    }
-    if (!WAITLIST.formId || !WAITLIST.entryId) {
-      status.textContent = "The waitlist opens soon";
       return;
     }
     button.disabled = true;
@@ -38,9 +50,9 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
         body,
       });
       form.reset();
-      status.textContent = "Thank you. You are on the list";
+      show(status, "You're on the list", true);
     } catch {
-      status.textContent = "Something went wrong. Please try again";
+      show(status, "Something went wrong, please try again", false);
     } finally {
       button.disabled = false;
     }
