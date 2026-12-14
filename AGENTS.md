@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Rules for any AI agent or person working on **dailyvipassana.org**, the landing page for the Anicca app.
-Owner: Aman (`@dalmia`). The app itself lives in the private repo `dalmia/strava-for-vipassana`.
+Owner: Aman (`@dalmia`). The app itself lives in a separate private repo.
 
 ## What this is
 
@@ -10,9 +10,9 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 ## Design and copy
 
-- The design system is the app's: `design/system/` in the app repo (tokens, Inter, the dawn/dusk skies, the diya logo).
-  Colours here are CSS variables at the top of `index.html` and must match those tokens.
-- The approved mockup is `design/mockups/landing/` in the app repo. Change the mockup first, get Aman's approval, then change the page.
+- The design system is in `design/system/` (tokens, Inter, the dawn/dusk skies, the diya logo).
+  Colours here are CSS variables at the top of `index.html` and must match `design/system/tokens.json`.
+- The approved mockups are in `design/mockups/landing/`. Change the mockup first, get Aman's approval, then change the page.
 - Calm and spiritual, never gamified. **Do not mention streaks, goals, scores or competition.**
 - Very few words. No full stops on one-liners. Plain words, no jargon.
 - The unofficial line appears once, centred in the footer: "Unofficial. Not affiliated with Dhamma.org".

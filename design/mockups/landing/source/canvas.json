@@ -1,0 +1,94 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "L1Phone.dc.html": {
+   "h": 3600,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing page",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W1Toast.dc.html": {
+   "h": 420,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "After joining the waitlist (pill fades after 3s)",
+   "w": 720,
+   "x": 0,
+   "y": 3800
+  },
+  "SHome.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Home (all states)",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "SPlayer.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Player (all states)",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "SDetail.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Sitting details (all states)",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  }
+ },
+ "order": [
+  "L1Phone.dc.html",
+  "W1Toast.dc.html",
+  "SHome.dc.html",
+  "SPlayer.dc.html",
+  "SDetail.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "landing",
+   "name": "Landing page"
+  },
+  {
+   "id": "blocks",
+   "name": "Building blocks"
+  }
+ ],
+ "notes": {
+  "t1": {
+   "kind": "title1",
+   "page": "landing",
+   "text": "Landing page",
+   "x": 0,
+   "y": -260,
+   "w": 240,
+   "maxW": 1280
+  },
+  "t2": {
+   "kind": "title1",
+   "page": "landing",
+   "text": "After joining the waitlist",
+   "x": 0,
+   "y": 3540,
+   "w": 240,
+   "maxW": 720
+  }
+ },
+ "noteOrder": [
+  "t1",
+  "t2"
+ ],
+ "title": "dailyvipassana.org",
+ "launch": {
+  "page": "landing",
+  "view": "canvas"
+ }
+}
