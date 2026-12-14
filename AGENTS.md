@@ -31,7 +31,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 | `npm run validate` | Valid HTML |
 | lychee (CI only) | No broken links |
 
-Before merging, open the PR preview on a phone and a laptop.
+After a merge, check the live page on a phone and a laptop.
 
 ## Git
 
