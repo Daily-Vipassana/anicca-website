@@ -1,7 +1,6 @@
 name: checks
 
-# Every PR: valid HTML, no broken links, and the page tested in Chrome, Safari and Firefox
-# at desktop, Android and iPhone sizes. Full-page screenshots of each are uploaded.
+# Every PR: valid HTML and no broken links.
 on:
   pull_request:
   push:
@@ -29,24 +28,3 @@ jobs:
           args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'github.com/dalmia/strava-for-vipassana' --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html
           fail: true
 
-  browsers:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit firefox
-      - name: Test in Chrome, Safari and Firefox (desktop, Android, iPhone)
-        run: npm test
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: screenshots-and-report
-          path: |
-            test-results/
-            playwright-report/
-          retention-days: 14

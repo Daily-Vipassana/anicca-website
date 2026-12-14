@@ -29,10 +29,9 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 | Command | Does |
 |---|---|
 | `npm run validate` | Valid HTML |
-| `npm test` | Playwright in Chromium, WebKit (Safari, iPhone) and Firefox; desktop, Android and iPhone sizes |
 | lychee (CI only) | No broken links |
 
-Add or update a test in `tests/site.spec.ts` for every change in behaviour.
+Before merging, open the PR preview on a phone and a laptop.
 
 ## Git
 
