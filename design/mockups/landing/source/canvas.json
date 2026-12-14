@@ -6,7 +6,7 @@
    "h": 3600,
    "is_interactive": true,
    "page": "landing",
-   "title": "Landing page",
+   "title": "Landing page · Laptop",
    "w": 1280,
    "x": 0,
    "y": 0
@@ -43,10 +43,20 @@
    "w": 390,
    "x": 940,
    "y": 0
+  },
+  "L1PhoneMobile.dc.html": {
+   "h": 3900,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing page · Phone",
+   "w": 390,
+   "x": 1400,
+   "y": 0
   }
  },
  "order": [
   "L1Phone.dc.html",
+  "L1PhoneMobile.dc.html",
   "W1Toast.dc.html",
   "SHome.dc.html",
   "SPlayer.dc.html",
