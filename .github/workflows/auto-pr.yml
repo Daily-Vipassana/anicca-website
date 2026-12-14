@@ -1,0 +1,31 @@
+name: auto-pr
+
+# Every pushed branch (except main) gets a pull request automatically,
+# so nobody has to open PRs by hand. Aman still reviews and merges.
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Open a pull request if this branch has none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "A pull request is already open for $BRANCH"; exit 0
+          fi
+          git fetch -q origin main
+          title=$(git log -1 --format=%s)
+          body=$(printf 'Opened automatically for branch `%s`.\n\nChanges:\n%s\n' "$BRANCH" "$(git log --format='- %s' origin/main..HEAD)")
+          gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
