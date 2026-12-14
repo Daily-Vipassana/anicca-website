@@ -58,3 +58,9 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
     }
   });
 }
+
+// On laptops, put the cursor in the top email box when the page opens.
+// Not on phones: it would open the keyboard and cover the page.
+if (matchMedia("(min-width: 641px) and (pointer: fine)").matches) {
+  document.querySelector("[data-waitlist] input")?.focus({ preventScroll: true });
+}
