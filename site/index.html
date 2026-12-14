@@ -74,16 +74,15 @@
   .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(160px, 26vw, 360px); z-index: 2; }
 
   /* Waitlist form */
-  .waitlist { display: inline-flex; gap: 8px; margin-top: 40px; padding: 6px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; max-width: 100%; }
-  .waitlist input { width: 280px; min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 18px; font-weight: 500; padding: 0 14px; color: var(--ink); }
-  .waitlist input::placeholder { color: var(--ink-soft); opacity: 1; }
-  .waitlist button { border: 0; border-radius: var(--radius); background: var(--accent); color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; padding: 12px 20px; cursor: pointer; white-space: nowrap; }
+  .waitlist { display: inline-flex; gap: 12px; margin-top: 40px; max-width: 100%; }
+  .waitlist input { width: 300px; min-width: 0; flex: 1; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; outline: 0; font: inherit; font-size: 18px; font-weight: 400; padding: 14px 16px; color: var(--ink); }
+  .waitlist input::placeholder { color: #6E6D69; opacity: 1; }
+  .waitlist input:focus { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
+  .waitlist button { border: 0; border-radius: var(--radius); background: var(--accent); color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; padding: 14px 22px; cursor: pointer; white-space: nowrap; }
   .waitlist button:hover { background: #E04800; }
   .waitlist button:disabled { opacity: .7; cursor: default; }
-  .waitlist:focus-within { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
-  .waitlist.dark { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
-  .waitlist.dark input { color: #FFFFFF; }
-  .waitlist.dark input::placeholder { color: #FFFFFF; }
+  .waitlist.dark input { background: rgba(255,255,255,.12); border-color: #FFFFFF; color: #FFFFFF; }
+  .waitlist.dark input::placeholder { color: var(--on-dark-soft); }
   /* Confirmation pill right below the form: fades in, then out after 3s */
   .status { display: flex; justify-content: center; min-height: 52px; margin: 14px 0 0; }
   .status span { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: var(--ink); border-radius: 999px;
@@ -137,7 +136,8 @@
 
   @media (max-width: 640px) {
     .waitlist { flex-direction: column; width: 100%; max-width: 420px; }
-    .waitlist input { width: 100%; padding: 12px 14px; }
+    .waitlist input { width: 100%; padding: 16px; }
+    .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     footer .gh { justify-self: center; }
