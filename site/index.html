@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anicca · Keep your Vipassana practice alive</title>
+<meta name="description" content="A free, open source app for old students of Vipassana to sit with the recordings and keep their practice going">
+<link rel="canonical" href="https://dailyvipassana.org/">
+<meta property="og:title" content="Anicca · Keep your Vipassana practice alive">
+<meta property="og:description" content="A free, open source app for old students of Vipassana">
+<meta property="og:url" content="https://dailyvipassana.org/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dailyvipassana.org/assets/og.png">
+<meta name="theme-color" content="#FFE6D6">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+    unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  /* Tokens: same as the app (design/system/tokens.json in the app repo) */
+  :root {
+    --accent: #FC5200;
+    --ink: #21211F;
+    --ink-soft: #43423F;
+    --hairline: #E0E0DE;
+    --bg: #F2F1EE;
+    --dawn-1: #FFF6F0;
+    --dawn-2: #FFE6D6;
+    --dawn-3: #FCD2BE;
+    --hill: #FCC3A3;
+    --dusk-sun: #C9502B;
+    --dusk-hill: #E58A62;
+    --night: #2B2238;
+    --on-dark-soft: #D6D5D0;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  .top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 28px clamp(20px, 5vw, 64px); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; text-decoration: none; }
+  .brand img { width: 26px; height: 32px; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .gh svg { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--dawn-1) 0%, var(--dawn-2) 55%, var(--dawn-3) 100%); padding-bottom: clamp(180px, 22vw, 300px); }
+  .hero .glow { position: absolute; left: 50%; top: clamp(320px, 34vw, 380px); width: min(820px, 140vw); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(252,82,0,.5) 0%, rgba(252,82,0,.25) 32%, rgba(253,169,127,.16) 52%, rgba(255,230,214,0) 70%); z-index: 0; }
+  .hero-text { position: relative; z-index: 3; text-align: center; padding: clamp(32px, 6vw, 64px) 20px 0; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.15; font-weight: 600; margin: 0 auto; max-width: 760px; letter-spacing: -0.01em; }
+  .hero .phone { position: relative; z-index: 1; margin: clamp(48px, 7vw, 72px) auto 0; width: min(330px, 78vw); }
+  .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(160px, 26vw, 360px); z-index: 2; }
+
+  /* Waitlist form */
+  .waitlist { display: inline-flex; gap: 8px; margin-top: 40px; padding: 6px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; max-width: 100%; }
+  .waitlist input { width: 280px; min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 18px; font-weight: 500; padding: 0 14px; color: var(--ink); }
+  .waitlist input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .waitlist button { border: 0; border-radius: var(--radius); background: var(--accent); color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; padding: 12px 20px; cursor: pointer; white-space: nowrap; }
+  .waitlist button:hover { background: #E04800; }
+  .waitlist button:disabled { opacity: .7; cursor: default; }
+  .waitlist:focus-within { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
+  .waitlist.dark { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
+  .waitlist.dark input { color: #FFFFFF; }
+  .waitlist.dark input::placeholder { color: #FFFFFF; }
+  .status { min-height: 26px; margin: 12px 0 0; font-size: 16px; font-weight: 500; }
+  .dark-section .status { color: #FFFFFF; }
+
+  /* Phones */
+  .phone { border-radius: 40px; background: #1A1A19; padding: 8px; box-shadow: 0 30px 80px rgba(67,66,63,.22); }
+  .phone img { border-radius: 32px; width: 100%; }
+
+  /* Features */
+  .features { background: var(--bg); padding: 24px clamp(20px, 5vw, 64px) 140px; display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
+  .feature { width: 230px; text-align: center; }
+  .feature .phone { border-radius: 30px; padding: 7px; }
+  .feature .phone img { border-radius: 23px; }
+  .feature h2 { font-size: 22px; font-weight: 600; margin: 22px 0 4px; }
+  .feature p { font-size: 17px; margin: 0; }
+
+  /* Open source */
+  .open { background: #FFFFFF; padding: 120px 20px; text-align: center; }
+  .open h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 600; margin: 0 0 28px; line-height: 1.25; }
+  .btn-outline { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px 18px; }
+  .btn-outline svg { width: 18px; height: 18px; }
+
+  /* Dusk */
+  .dusk { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, var(--dawn-2) 22%, var(--dawn-3) 55%, var(--dusk-hill) 100%); padding-top: 130px; }
+  .sun { position: relative; width: 180px; height: 180px; margin: 0 auto -81px; }
+  .sun::before { content: ""; position: absolute; left: 50%; top: 50%; width: 540px; height: 540px; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,80,43,.35) 0%, rgba(229,138,98,.15) 40%, rgba(229,138,98,0) 70%); }
+  .sun::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--dusk-sun); }
+  .dusk svg { display: block; position: relative; width: 100%; height: 140px; }
+  .dark-section { position: relative; background: var(--night); padding: 30px 20px 110px; text-align: center; color: #FFFFFF; }
+  .dark-section h2 { font-size: clamp(32px, 5vw, 44px); font-weight: 600; margin: 0; line-height: 1.2; }
+
+  /* Footer */
+  footer { background: var(--night); color: #FFFFFF; border-top: 1px solid rgba(255,255,255,.14); padding: 28px clamp(20px, 5vw, 64px) 32px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  footer .brand { font-size: 17px; color: #FFFFFF; }
+  footer .brand img { width: 20px; height: 25px; }
+  footer .note { text-align: center; font-size: 14px; color: var(--on-dark-soft); }
+  footer .gh { justify-self: end; font-size: 14px; color: #FFFFFF; }
+
+  @media (max-width: 640px) {
+    .waitlist { flex-direction: column; width: 100%; max-width: 420px; }
+    .waitlist input { width: 100%; padding: 12px 14px; }
+    .features { gap: 64px; }
+    footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    footer .gh { justify-self: center; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .phone { animation: rise 1.2s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="26" height="32">Anicca</a>
+    <a class="gh" href="https://github.com/dalmia/strava-for-vipassana">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
+      Open source</a>
+  </nav>
+
+  <div class="hero-text">
+    <h1>Keep your Vipassana practice alive</h1>
+    <form class="waitlist" data-waitlist novalidate>
+      <label class="sr-only" for="email-top">Your email address</label>
+      <input id="email-top" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="phone"><img src="assets/screens/player.webp" alt="The app during a sitting: sections of the recording and the time sat" width="780" height="1688" fetchpriority="high"></div>
+
+  <svg class="hills" viewBox="0 0 1280 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 C200 80 420 120 640 140 C860 160 1080 90 1280 120 L1280 360 L0 360 Z" fill="#FCC3A3"/>
+    <path d="M0 230 C260 180 480 210 700 222 C920 234 1100 196 1280 206 L1280 360 L0 360 Z" fill="#F2F1EE"/>
+  </svg>
+</header>
+
+<main>
+  <section class="features" aria-label="What the app does">
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/sit.webp" alt="Choosing a recording: start with Anapana, brief instructions only" width="780" height="1688" loading="lazy"></div>
+      <h2>Sit</h2>
+      <p>Full guided or short instructions</p>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/sitting.webp" alt="A saved morning sitting" width="780" height="1688" loading="lazy"></div>
+      <h2>Remember</h2>
+      <p>Every sitting, kept for you</p>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/home.webp" alt="Home screen with recent sittings" width="780" height="1688" loading="lazy"></div>
+      <h2>Continue</h2>
+      <p>Your practice, day by day</p>
+    </div>
+  </section>
+
+  <section class="open">
+    <h2>Free and open source</h2>
+    <a class="btn-outline" href="https://github.com/dalmia/strava-for-vipassana">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
+      View on GitHub</a>
+  </section>
+
+  <section class="dusk">
+    <div class="sun" aria-hidden="true"></div>
+    <svg viewBox="0 0 1280 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 20 480 46 700 60 C920 74 1100 34 1280 46 L1280 140 L0 140 Z" fill="#2B2238"/></svg>
+    <div class="dark-section">
+      <h2>Begin with one sitting</h2>
+      <form class="waitlist dark" data-waitlist novalidate>
+        <label class="sr-only" for="email-bottom">Your email address</label>
+        <input id="email-bottom" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="20" height="25">Anicca</a>
+  <p class="note">Unofficial. Not affiliated with Dhamma.org</p>
+  <a class="gh" href="https://github.com/dalmia/strava-for-vipassana">Open source on GitHub</a>
+</footer>
+
+<script src="waitlist.js" defer></script>
+</body>
+</html>
