@@ -84,8 +84,14 @@
   .waitlist.dark { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
   .waitlist.dark input { color: #FFFFFF; }
   .waitlist.dark input::placeholder { color: #FFFFFF; }
-  .status { min-height: 26px; margin: 12px 0 0; font-size: 16px; font-weight: 500; }
-  .dark-section .status { color: #FFFFFF; }
+  /* Confirmation pill right below the form: fades in, then out after 3s */
+  .status { display: flex; justify-content: center; min-height: 52px; margin: 14px 0 0; }
+  .status span { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: var(--ink); border-radius: 999px;
+    padding: 10px 20px 10px 12px; font-size: 16px; font-weight: 500; box-shadow: 0 12px 40px rgba(67,66,63,.18);
+    opacity: 0; transform: translateY(-4px); transition: opacity .6s ease, transform .6s ease; }
+  .status span.show { opacity: 1; transform: none; }
+  .status span:not(.ok) { padding-left: 20px; }
+  .status svg { width: 22px; height: 22px; flex: none; }
 
   /* Phones */
   .phone { border-radius: 40px; background: #1A1A19; padding: 8px; box-shadow: 0 30px 80px rgba(67,66,63,.22); }
@@ -98,6 +104,12 @@
   .feature .phone img { border-radius: 23px; }
   .feature h2 { font-size: 22px; font-weight: 600; margin: 22px 0 4px; }
   .feature p { font-size: 17px; margin: 0; }
+
+  /* Anicca: what the word means */
+  .meaning { background: linear-gradient(180deg, var(--bg) 0%, #FFFFFF 100%); padding: 20px 20px 40px; text-align: center; }
+  .meaning h2 { font-size: clamp(44px, 6vw, 56px); font-weight: 600; line-height: 1.1; margin: 0; }
+  .meaning .say { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; margin-top: 12px; }
+  .meaning p { font-size: clamp(19px, 2.4vw, 22px); line-height: 1.6; max-width: 760px; margin: 32px auto 0; }
 
   /* Open source */
   .open { background: #FFFFFF; padding: 120px 20px; text-align: center; }
@@ -142,9 +154,9 @@
   <div class="glow" aria-hidden="true"></div>
   <nav class="top" aria-label="Main">
     <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="26" height="32">Anicca</a>
-    <a class="gh" href="https://github.com/dalmia/strava-for-vipassana">
+    <a class="gh" href="https://github.com/Daily-Vipassana">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
-      Open source</a>
+      GitHub</a>
   </nav>
 
   <div class="hero-text">
@@ -184,9 +196,17 @@
     </div>
   </section>
 
+  <section class="meaning" aria-labelledby="anicca">
+    <h2 id="anicca">Anicca</h2>
+    <div class="say">
+      <span lang="pi">अनिच्च · impermanence</span>
+    </div>
+    <p>Everything that arises, passes away<br>In Vipassana, we observe this truth within ourselves</p>
+  </section>
+
   <section class="open">
     <h2>Free and open source</h2>
-    <a class="btn-outline" href="https://github.com/dalmia/strava-for-vipassana">
+    <a class="btn-outline" href="https://github.com/Daily-Vipassana">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
       View on GitHub</a>
   </section>
@@ -209,7 +229,7 @@
 <footer>
   <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="20" height="25">Anicca</a>
   <p class="note">Unofficial. Not affiliated with Dhamma.org</p>
-  <a class="gh" href="https://github.com/dalmia/strava-for-vipassana">Open source on GitHub</a>
+  <a class="gh" href="https://github.com/Daily-Vipassana">GitHub</a>
 </footer>
 
 <script src="waitlist.js" defer></script>
