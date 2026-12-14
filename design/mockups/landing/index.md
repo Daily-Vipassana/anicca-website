@@ -7,7 +7,8 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 
 [Open flow](01-landing-page.html)
 
-- [Landing page](png/01-L1Phone.png)
+- [Landing page · Laptop](png/01-L1Phone.png)
+- [Landing page · Phone](png/01-L1PhoneMobile.png)
 
 ## After joining the waitlist
 
