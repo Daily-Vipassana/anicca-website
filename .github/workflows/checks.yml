@@ -10,6 +10,27 @@ permissions:
   contents: read
 
 jobs:
+  mockups:
+    name: Mockup saved for site changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: site/ changes need a change under design/mockups/
+        env:
+          BASE: origin/${{ github.base_ref }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          changed=$(git diff --name-only "$(git merge-base "$BASE" HEAD)"...HEAD)
+          if echo "$changed" | grep -q '^site/' && ! echo "$changed" | grep -q '^design/mockups/'; then
+            if [[ ",$LABELS," == *",no-mockup-needed,"* ]]; then echo "Skipped by label"; exit 0; fi
+            echo "::error::site/ changed but design/mockups/ did not. Make and save the mockup first (website-mockups skill)."
+            exit 1
+          fi
+          echo "OK"
+
   validate:
     runs-on: ubuntu-latest
     steps:
