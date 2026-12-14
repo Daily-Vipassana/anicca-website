@@ -5,8 +5,8 @@
 //   - the form id:   https://docs.google.com/forms/d/e/<FORM_ID>/viewform
 //   - the field id:  ...&entry.<NUMBER>=...
 const WAITLIST = {
-  formId: "", // e.g. "1FAIpQLSe..."
-  entryId: "", // e.g. "entry.123456789"
+  formId: "1FAIpQLScVWrf9AfAHy9X4Esl0uVHkCX2ROxpZrLT9o7O--UstPvYeQQ",
+  entryId: "entry.1998757039", // the "Email" question
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
