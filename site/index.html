@@ -132,7 +132,8 @@
   footer .brand { font-size: 17px; color: #FFFFFF; }
   footer .brand img { width: 20px; height: 25px; }
   footer .note { text-align: center; font-size: 14px; color: var(--on-dark-soft); }
-  footer .gh { justify-self: end; font-size: 14px; color: #FFFFFF; }
+  footer .credit { justify-self: end; font-size: 14px; color: #FFFFFF; text-decoration: none; }
+  footer .credit:hover { text-decoration: underline; }
 
   @media (max-width: 640px) {
     .waitlist { flex-direction: column; width: 100%; max-width: 420px; }
@@ -140,7 +141,7 @@
     .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-    footer .gh { justify-self: center; }
+    footer .credit { justify-self: center; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero .phone { animation: rise 1.2s ease-out both; }
@@ -229,7 +230,7 @@
 <footer>
   <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="20" height="25">Anicca</a>
   <p class="note">Unofficial. Not affiliated with Dhamma.org</p>
-  <a class="gh" href="https://github.com/Daily-Vipassana">GitHub</a>
+  <a class="credit" href="https://www.amandalmia.com/">Made with ❤️ by Aman</a>
 </footer>
 
 <script src="waitlist.js" defer></script>
