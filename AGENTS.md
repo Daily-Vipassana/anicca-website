@@ -5,7 +5,7 @@ Owner: Aman (`@dalmia`). The app itself lives in a separate private repo.
 
 ## What this is
 
-One static page (`site/index.html`) with a waitlist form. No framework, no build step.
+The landing page (`site/index.html`) with a waitlist form, and the privacy policy (`site/privacy/index.html`, served at `/privacy`). No framework, no build step.
 Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 ## Design and copy
