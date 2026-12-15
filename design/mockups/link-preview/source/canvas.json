@@ -1,0 +1,42 @@
+{
+ "v": 3,
+ "title": "Strava for Vipassana — v1 flows",
+ "pages": [
+  {
+   "id": "blocks",
+   "name": "Building blocks"
+  },
+  {
+   "id": "linkpreview",
+   "name": "Link preview image"
+  }
+ ],
+ "boards": {
+  "OgB.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 630,
+   "page": "linkpreview",
+   "title": "Link preview image"
+  },
+  "SHome.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Home (all states)",
+   "w": 390,
+   "x": 0,
+   "y": 1144
+  }
+ },
+ "order": [
+  "OgB.dc.html",
+  "SHome.dc.html"
+ ],
+ "notes": {},
+ "noteOrder": [],
+ "launch": {
+  "page": "linkpreview",
+  "view": "canvas"
+ }
+}
