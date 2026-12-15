@@ -1,5 +1,7 @@
 # Mockups: Landing page
 
+Approved by Aman on 2026-12-15 (footer: Privacy policy link)
+
 Exported from the Claude Design canvas page `landing` by `design/tools/export.mjs`.
 Open any `.html` file in a browser (no internet needed). PNGs are previews of the same screens.
 

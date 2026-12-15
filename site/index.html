@@ -133,8 +133,9 @@
   footer .brand { font-size: 17px; color: #FFFFFF; }
   footer .brand img { width: 20px; height: 25px; }
   footer .note { margin: 0; text-align: center; font-size: 14px; color: var(--on-dark-soft); }
-  footer .credit { justify-self: end; font-size: 14px; color: #FFFFFF; text-decoration: none; }
-  footer .credit:hover { text-decoration: underline; }
+  footer .links { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  footer .links a { font-size: 14px; color: #FFFFFF; text-decoration: none; }
+  footer .links a:hover { text-decoration: underline; }
 
   /* Cookie bar */
   .cookie-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #FFFFFF; border-top: 1px solid #DDDCD7; padding: 18px 64px; display: flex; align-items: center; gap: 32px; }
@@ -153,7 +154,7 @@
     .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 40px; padding: 72px 24px 88px; }
-    footer .credit { justify-self: center; }
+    footer .links { display: contents; }
     .open .links { flex-direction: column; align-items: center; }
     .cookie-bar { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 20px 22px; }
     .cookie-bar .actions button { flex: 1; padding: 12px 16px; }
@@ -250,7 +251,10 @@
 <footer>
   <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="20" height="25">Anicca</a>
   <p class="note">Unofficial. Not affiliated with Dhamma.org</p>
-  <a class="credit" href="https://www.amandalmia.com/" target="_blank" rel="noopener">Made with ❤️ by Aman</a>
+  <div class="links">
+    <a href="/privacy">Privacy policy</a>
+    <a href="https://www.amandalmia.com/" target="_blank" rel="noopener">Made with ❤️ by Aman</a>
+  </div>
 </footer>
 
 <section class="cookie-bar" aria-label="This website uses cookies" data-cookie-bar hidden>

@@ -1,0 +1,38 @@
+{
+ "v": 3,
+ "title": "Strava for Vipassana — v1 flows",
+ "pages": [
+  {
+   "id": "privacy",
+   "name": "Privacy policy"
+  }
+ ],
+ "boards": {
+  "PrivLaptop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1310,
+   "page": "privacy",
+   "title": "Privacy policy · Laptop"
+  },
+  "PrivPhone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 1680,
+   "page": "privacy",
+   "title": "Privacy policy · Phone"
+  }
+ },
+ "order": [
+  "PrivLaptop.dc.html",
+  "PrivPhone.dc.html"
+ ],
+ "notes": {},
+ "noteOrder": [],
+ "launch": {
+  "page": "privacy",
+  "view": "canvas"
+ }
+}

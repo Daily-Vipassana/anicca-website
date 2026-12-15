@@ -4,7 +4,7 @@
   "description": "dailyvipassana.org \u2014 landing page for the Anicca app",
   "scripts": {
     "serve": "npx --yes serve site -l 4173",
-    "validate": "html-validate site/index.html",
+    "validate": "html-validate site/index.html site/privacy/index.html",
     "check": "npm run validate"
   },
   "devDependencies": {
