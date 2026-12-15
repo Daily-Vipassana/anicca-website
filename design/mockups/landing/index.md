@@ -9,6 +9,8 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 
 - [Landing page · Laptop](png/01-L1Phone.png)
 - [Landing page · Phone](png/01-L1PhoneMobile.png)
+- [First visit: cookie bar · Laptop](png/01-CkLaptop.png)
+- [First visit: cookie bar · Phone](png/01-CkPhone.png)
 
 ## After joining the waitlist
 
