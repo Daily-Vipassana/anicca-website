@@ -71,7 +71,7 @@ class Component extends DCLogic {
     const v = p.variant ?? 'short';
     const data = {
       skip: { time: '30:52', medal: false },
-      short: { time: '1:00:00', medal: true },
+      short: { time: '1:05:12', medal: true },
       early: { time: '6:40', medal: false }
     }[v];
     return { ...data, shareHref: p.shareHref ?? '#', doneHref: p.doneHref ?? '#' };
