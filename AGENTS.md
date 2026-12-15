@@ -22,7 +22,6 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 - The form only asks for an email.
 - `site/waitlist.js` posts it to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`). Responses go to Aman's Google Sheet, and Google emails him on every signup.
-- Never add trackers, analytics or third-party scripts.
 
 ## Checks (CI runs them on every PR)
 
