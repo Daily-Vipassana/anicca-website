@@ -115,6 +115,7 @@
   .open h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 600; margin: 0 0 28px; line-height: 1.25; }
   .btn-outline { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px 18px; }
   .btn-outline svg { width: 18px; height: 18px; }
+  .open .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
   /* Dusk */
   .dusk { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, var(--dawn-2) 22%, var(--dawn-3) 55%, var(--dusk-hill) 100%); padding-top: 130px; }
@@ -142,6 +143,7 @@
     .features { gap: 64px; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 40px; padding: 72px 24px 88px; }
     footer .credit { justify-self: center; }
+    .open .links { flex-direction: column; align-items: center; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero .phone { animation: rise 1.2s ease-out both; }
@@ -207,9 +209,14 @@
 
   <section class="open">
     <h2>Free and open source</h2>
-    <a class="btn-outline" href="https://github.com/Daily-Vipassana">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
-      View on GitHub</a>
+    <div class="links">
+      <a class="btn-outline" href="https://github.com/Daily-Vipassana">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>
+        View on GitHub</a>
+      <a class="btn-outline" href="https://github.com/orgs/Daily-Vipassana/projects/1/views/1">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        See the roadmap</a>
+    </div>
   </section>
 
   <section class="dusk">
