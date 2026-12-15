@@ -24,7 +24,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
 5. **Very few words**
    - Say only what the user needs to act.
    - One-liners have no full stop.
-   - Write numbers out with units: "6 weeks", "1h 0m", never "6 WK".
+   - Write numbers out with units: "6 weeks", "1h 5m", never "6 WK".
 6. **Never expose logic.** Don't explain rules in the UI. For example, the 10-minute rule shows up only as an "End this sitting?" sheet with Save / Continue / Delete.
 7. **Status is an icon, not a word**
    - Done: green tick.
@@ -105,7 +105,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Streak card**
 - White card with:
   - the streak flame holding the week count (`assets/icons/streak-flame.svg`),
-  - "N week streak", with "Sat N days this week" below it,
+  - "N week streak", with "N days this week" below it,
   - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
 - Tapping it opens the streak calendar.
 - With no streak, the flame is grey (`streak-flame-empty.svg`).
@@ -208,6 +208,6 @@ In the app, import SVGs as Android vector drawables (Android Studio: New → Vec
 - [ ] As few words as possible. Could a word go? Remove it.
 - [ ] No full stop on one-line text: titles, buttons, notifications, sub-lines.
 - [ ] No internal rules, thresholds or implementation words ("sections", "logic", "10 minutes").
-- [ ] Units written out: "6 weeks", "45 min", "1h 0m".
+- [ ] Units written out: "6 weeks", "45 min", "1h 5m".
 - [ ] "Vipassana" appears where the user needs context (welcome tagline). No other branding.
 - [ ] Sentence case. Only TIME SAT, START, RESUME and FINISH are in capitals.

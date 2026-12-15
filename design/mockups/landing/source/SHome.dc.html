@@ -39,7 +39,7 @@
         </svg>
         <div style="flex-grow:1">
           <div style="font-size:17px;font-weight:600">{{streak}} week streak</div>
-          <div style="font-size:14px;color:#21211F;margin-top:2px">Sat {{weekDone}} days this week</div>
+          <div style="font-size:14px;color:#21211F;margin-top:2px">{{weekDone}} days this week</div>
         </div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </div>
@@ -156,14 +156,14 @@ class Component extends DCLogic {
     const dawn = { sky: '#FFE6D6', sun: '#FC5200', hill: '#FDA97F', sunX: 250 };
     const dusk = { sky: '#FCD2BE', sun: '#C9502B', hill: '#E58A62', sunX: 90 };
     const older = [
-      { when: 'Thursday at 7:30 PM', title: 'Evening Sitting', time: '1h 0m', ...dusk },
+      { when: 'Thursday at 7:30 PM', title: 'Evening Sitting', time: '1h 2m', ...dusk },
       { when: 'Thursday at 6:05 AM', title: 'Morning Sitting', time: '1h 1m', ...dawn }
     ];
     const today = {
       afterSkip: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '30m 52s', streakUp: true, ...dawn },
-      afterShort: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '1h 0m', medal: true, streakUp: true, ...dawn },
+      afterShort: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '1h 5m', medal: true, streakUp: true, ...dawn },
       afterEarly: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '6m 40s', streakUp: true, ...dawn },
-      added: { when: 'Today at 7:00 PM', title: 'Evening Sitting', time: '1h 0m', streakUp: true, ...dusk }
+      added: { when: 'Today at 7:00 PM', title: 'Evening Sitting', time: '1h 5m', streakUp: true, ...dusk }
     }[state];
     let cards = empty ? [] : (today ? [today, older[0]] : older);
     if (state === 'paused') cards = [older[0]];
