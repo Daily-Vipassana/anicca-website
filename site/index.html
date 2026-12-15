@@ -109,6 +109,7 @@
   .meaning { background: linear-gradient(180deg, var(--bg) 0%, #FFFFFF 100%); padding: 20px 20px 40px; text-align: center; }
   .meaning h2 { font-size: clamp(44px, 6vw, 56px); font-weight: 600; line-height: 1.1; margin: 0; }
   .meaning .say { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; margin-top: 12px; }
+  .meaning p span { display: block; }
   .meaning p { font-size: clamp(19px, 2.4vw, 22px); line-height: 1.6; max-width: 760px; margin: 32px auto 0; }
 
   /* Open source */
@@ -153,6 +154,7 @@
     .waitlist input { width: 100%; padding: 16px; }
     .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
+    .meaning p span + span { margin-top: 14px; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 40px; padding: 72px 24px 88px; }
     footer .links { display: contents; }
     .open .links { flex-direction: column; align-items: center; }
@@ -218,7 +220,7 @@
     <div class="say">
       <span lang="pi">अनिच्च · impermanence</span>
     </div>
-    <p>Everything that arises, passes away<br>In Vipassana, we observe this truth within ourselves</p>
+    <p><span>Everything that arises, passes away</span><span>In Vipassana, we observe this truth within ourselves</span></p>
   </section>
 
   <section class="open">
