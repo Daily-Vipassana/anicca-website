@@ -3,7 +3,7 @@
  "attachments": {},
  "boards": {
   "L1Phone.dc.html": {
-   "h": 3600,
+   "h": 4040,
    "is_interactive": true,
    "page": "landing",
    "title": "Landing page · Laptop",
@@ -45,7 +45,7 @@
    "y": 0
   },
   "L1PhoneMobile.dc.html": {
-   "h": 4114,
+   "h": 4560,
    "is_interactive": true,
    "page": "landing",
    "title": "Landing page · Phone",
