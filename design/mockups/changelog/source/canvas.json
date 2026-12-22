@@ -1,0 +1,44 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "ChLaptop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1180,
+   "page": "changelog",
+   "title": "Changelog · Laptop"
+  },
+  "ChPhone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 1880,
+   "page": "changelog",
+   "title": "Changelog · Phone"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T11:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "changelog",
+  "view": "canvas"
+ },
+ "noteOrder": [],
+ "notes": {},
+ "order": [
+  "ChLaptop.dc.html",
+  "ChPhone.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "changelog",
+   "name": "Changelog"
+  }
+ ],
+ "title": "Strava for Vipassana — v1 flows"
+}

@@ -1,11 +1,13 @@
 # AGENTS.md
 
 Rules for any AI agent or person working on **dailyvipassana.org**, the landing page for the Anicca app.
-Owner: Aman (`@dalmia`). The app itself lives in a separate private repo.
+Owner: Aman (`@dalmia`). The app itself lives in a separate repo, [anicca-app](https://github.com/Daily-Vipassana/anicca-app).
 
 ## What this is
 
-The landing page (`site/index.html`) with a waitlist form, and the privacy policy (`site/privacy/index.html`, served at `/privacy`). No framework, no build step.
+The landing page (`site/index.html`) with a waitlist form, the privacy policy (`site/privacy/index.html`, served at `/privacy`) and the changelog (`site/changelog/index.html`, served at `/changelog`). No framework, no build step.
+
+The changelog is written by a workflow in anicca-app (`.github/workflows/changelog.yml`): every pull request merged there adds one line and pushes it straight to `main` here. Fixing a line by hand is fine: keep each one as an `<li>` under its month, right below `<!-- changelog lines -->`, where the workflow adds new ones.
 Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 ## Design and copy
