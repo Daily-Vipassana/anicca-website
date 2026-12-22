@@ -13,7 +13,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 - The design system is in `design/system/` (tokens, Inter, the dawn/dusk skies, the diya logo).
   Colours here are CSS variables at the top of `index.html` and must match `design/system/tokens.json`.
 - The approved mockups are in `design/mockups/landing/`. **Mockup first, always:** every visible change starts in the Claude Design canvas, gets Aman's approval, and is saved under `design/mockups/` (skill: `.claude/skills/website-mockups`). Then change the page.
-- Calm and spiritual, never gamified. **Do not mention streaks, goals, scores or competition.**
+- Calm and spiritual, never gamified. **Do not mention goals, scores or competition.**
 - Very few words. No full stops on one-liners. Plain words, no jargon.
 - The unofficial line appears once, centred in the footer: "Unofficial. Not affiliated with Dhamma.org".
 - App screenshots in `site/assets/screens/` come from the approved app mockups (WebP, 780×1688).
