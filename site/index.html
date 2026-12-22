@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anicca · Keep your Vipassana practice alive</title>
-<meta name="description" content="A free, open source app for old students of Vipassana to sit with the recordings and keep their practice going">
+<meta name="description" content="A free, open source app for old students of Vipassana to keep their practice going">
 <link rel="canonical" href="https://dailyvipassana.org/">
 <meta property="og:title" content="Anicca · Keep your Vipassana practice alive">
 <meta property="og:description" content="A free, open source app for old students of Vipassana">
@@ -99,9 +99,9 @@
   .phone img { border-radius: 32px; width: 100%; }
 
   /* Features */
-  .features { background: var(--bg); padding: 24px clamp(20px, 5vw, 64px) 140px; display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
-  .feature { width: 260px; text-align: center; }
-  .feature .phone { border-radius: 30px; padding: 7px; }
+  .features { background: var(--bg); padding: 24px max(clamp(20px, 5vw, 64px), calc(50% - 506px)) 140px; display: flex; justify-content: center; gap: 72px 56px; flex-wrap: wrap; }
+  .feature { width: 300px; text-align: center; }
+  .feature .phone { width: 260px; margin: 0 auto; border-radius: 30px; padding: 7px; }
   .feature .phone img { border-radius: 23px; }
   .feature h2 { font-size: 22px; font-weight: 600; margin: 22px 0 4px; }
   .feature p { font-size: 17px; margin: 0; }
@@ -211,7 +211,7 @@
     <p class="status" role="status" aria-live="polite"></p>
   </div>
 
-  <div class="phone"><img src="assets/screens/home.webp" alt="Home screen with recent sittings" width="780" height="1688" fetchpriority="high"></div>
+  <div class="phone"><img src="assets/screens/home.webp" alt="Home screen with recent meditations" width="780" height="1688" fetchpriority="high"></div>
 
   <svg class="hills" viewBox="0 0 1280 360" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 150 C200 80 420 120 640 140 C860 160 1080 90 1280 120 L1280 360 L0 360 Z" fill="#FCC3A3"/>
@@ -222,19 +222,34 @@
 <main>
   <section class="features" aria-label="What the app does">
     <div class="feature">
-      <div class="phone"><img src="assets/screens/player.webp" alt="The app during a sitting: sections of the recording and the time sat" width="780" height="1688" loading="lazy"></div>
+      <div class="phone"><img src="assets/screens/player.webp" alt="The timer during a meditation: Anapana, Vipassana and Metta, and the time so far" width="780" height="1688" loading="lazy"></div>
       <h2>Sit</h2>
-      <p>Begin a guided sitting</p>
+      <p>Record your sitting</p>
     </div>
     <div class="feature">
-      <div class="phone"><img src="assets/screens/sitting.webp" alt="A saved morning sitting" width="780" height="1688" loading="lazy"></div>
+      <div class="phone"><img src="assets/screens/sitting.webp" alt="A saved morning meditation with the time in each part" width="780" height="1688" loading="lazy"></div>
       <h2>Track</h2>
-      <p>All your sittings in one place</p>
+      <p>All your meditations in one place</p>
     </div>
     <div class="feature">
-      <div class="phone"><img src="assets/screens/home.webp" alt="Home screen with recent sittings" width="780" height="1688" loading="lazy"></div>
+      <div class="phone"><img src="assets/screens/home.webp" alt="Home screen with recent meditations" width="780" height="1688" loading="lazy"></div>
       <h2>Continue</h2>
       <p>Your practice, day by day</p>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/progress.webp" alt="Progress screen with hours for each of the last 12 weeks" width="780" height="1688" loading="lazy"></div>
+      <h2>Progress</h2>
+      <p>See how far you have come</p>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/share.webp" alt="Share image of a morning meditation" width="780" height="1688" loading="lazy"></div>
+      <h2>Share</h2>
+      <p>Inspire a friend to meditate</p>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="assets/screens/reminder.webp" alt="Morning reminder on the lock screen" width="780" height="1688" loading="lazy"></div>
+      <h2>Reminders</h2>
+      <p>To bring you back</p>
     </div>
   </section>
 
@@ -272,7 +287,7 @@
     <div class="sun" aria-hidden="true"></div>
     <svg viewBox="0 0 1280 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 20 480 46 700 60 C920 74 1100 34 1280 46 L1280 140 L0 140 Z" fill="#2B2238"/></svg>
     <div class="dark-section">
-      <h2>Begin with one sitting</h2>
+      <h2>Begin with one meditation</h2>
       <form class="waitlist dark" data-waitlist novalidate>
         <label class="sr-only" for="email-bottom">Your email address</label>
         <input id="email-bottom" type="email" name="email" placeholder="Your email address" autocomplete="email" required>

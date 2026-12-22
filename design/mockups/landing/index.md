@@ -3,6 +3,7 @@
 Approved by Aman on 2026-12-15 (footer: Privacy policy link)
 Approved by Aman on 2026-12-15 (no "0m" times; "5 days this week")
 Approved by Aman on 2026-12-16 (WhatsApp community: Community link at the top, "Build it with us" card)
+Approved by Aman on 2026-12-22 (current app screens; new Progress, Share and Reminders cards; no "guided")
 
 Exported from the Claude Design canvas page `landing` by `design/tools/export.mjs`.
 Open any `.html` file in a browser (no internet needed). PNGs are previews of the same screens.
