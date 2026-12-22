@@ -46,6 +46,6 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Skipped: Google Forms, and the site's own domain (not live until deployed).
-          args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html site/privacy/index.html
+          args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html site/privacy/index.html site/changelog/index.html
           fail: true
 
