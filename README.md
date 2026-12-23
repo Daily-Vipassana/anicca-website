@@ -4,7 +4,7 @@ Landing page for [**Anicca**](https://dailyvipassana.org) (impermanence), a free
 
 Unofficial. Not affiliated with Dhamma.org.
 
-## Run it on your computer
+## Run it locally
 
 ```bash
 npm ci
