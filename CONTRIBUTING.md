@@ -30,7 +30,7 @@ npm run serve
 Open http://localhost:4173 to see the page.
 
 > [!NOTE]
-> The waitlist form sends signups only on dailyvipassana.org. On your own computer it shows "You're on the list" but sends nothing.
+> The waitlist form sends signups only on dailyvipassana.org. Locally it shows "You're on the list" but sends nothing.
 
 Before you open a pull request, run:
 
