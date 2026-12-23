@@ -6,7 +6,7 @@
    "h": 4410,
    "is_interactive": true,
    "page": "landing",
-   "title": "Landing page · Laptop",
+   "title": "Landing page · Laptop on a Mac",
    "w": 1280,
    "x": 0,
    "y": 0
@@ -68,10 +68,20 @@
    "w": 390,
    "x": 3310,
    "y": 0
+  },
+  "L1Windows.dc.html": {
+   "h": 4410,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing page · Laptop on Windows",
+   "w": 1280,
+   "x": 3790,
+   "y": 0
   }
  },
  "order": [
   "L1Phone.dc.html",
+  "L1Windows.dc.html",
   "L1PhoneMobile.dc.html",
   "W1Toast.dc.html",
   "SHome.dc.html",

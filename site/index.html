@@ -48,6 +48,7 @@
     --dusk-hill: #E58A62;
     --night: #2B2238;
     --on-dark-soft: #D6D5D0;
+    --segment-track: #E6E5E1;
     --radius: 4px;
   }
 
@@ -77,14 +78,24 @@
 
   /* Waitlist form */
   .waitlist { display: inline-flex; gap: 12px; margin-top: 40px; max-width: 100%; }
-  .waitlist input { width: 300px; min-width: 0; flex: 1; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; outline: 0; font: inherit; font-size: 18px; font-weight: 400; padding: 14px 16px; color: var(--ink); }
-  .waitlist input::placeholder { color: #6E6D69; opacity: 1; }
-  .waitlist input:focus { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
+  .waitlist input[type=email] { width: 300px; min-width: 0; flex: 1; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; outline: 0; font: inherit; font-size: 18px; font-weight: 400; padding: 14px 16px; color: var(--ink); }
+  .waitlist input[type=email]::placeholder { color: #6E6D69; opacity: 1; }
+  .waitlist input[type=email]:focus { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
   .waitlist button { border: 0; border-radius: var(--radius); background: var(--accent); color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; padding: 14px 22px; cursor: pointer; white-space: nowrap; }
   .waitlist button:hover { background: #E04800; }
   .waitlist button:disabled { opacity: .7; cursor: default; }
-  .waitlist.dark input { background: rgba(255,255,255,.12); border-color: #FFFFFF; color: #FFFFFF; }
-  .waitlist.dark input::placeholder { color: var(--on-dark-soft); }
+  .waitlist.dark input[type=email] { background: rgba(255,255,255,.12); border-color: #FFFFFF; color: #FFFFFF; }
+  .waitlist.dark input[type=email]::placeholder { color: var(--on-dark-soft); }
+  /* Android / iPhone choice. Hidden on phones: waitlist.js fills it in from the phone */
+  .device { display: flex; gap: 4px; padding: 4px; border-radius: 6px; background: var(--segment-track); }
+  .device[hidden] { display: none; }
+  .device label { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius); font-size: 17px; font-weight: 500; cursor: pointer; }
+  .device input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .device label:has(:checked) { background: #FFFFFF; color: var(--ink); font-weight: 600; }
+  .device label:has(:focus-visible) { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
+  .waitlist.dark .device { background: rgba(255,255,255,.12); border: 1.5px solid #FFFFFF; }
+  .waitlist.dark .device label { color: #FFFFFF; }
+  .waitlist.dark .device label:has(:checked) { color: var(--ink); }
   /* Confirmation pill right below the form: fades in, then out after 3s */
   .status { display: flex; justify-content: center; min-height: 52px; margin: 14px 0 0; }
   .status span { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: var(--ink); border-radius: 999px;
@@ -159,7 +170,7 @@
 
   @media (max-width: 640px) {
     .waitlist { flex-direction: column; width: 100%; max-width: 420px; }
-    .waitlist input { width: 100%; padding: 16px; }
+    .waitlist input[type=email] { width: 100%; padding: 16px; }
     .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
     .meaning p span + span { margin-top: 14px; }
@@ -206,6 +217,10 @@
     <form class="waitlist" data-waitlist novalidate>
       <label class="sr-only" for="email-top">Your email address</label>
       <input id="email-top" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      <div class="device" role="radiogroup" aria-label="Your phone">
+        <label><input type="radio" name="device" value="Android">Android</label>
+        <label><input type="radio" name="device" value="IPhone">iPhone</label>
+      </div>
       <button type="submit">Join the waitlist</button>
     </form>
     <p class="status" role="status" aria-live="polite"></p>
@@ -291,6 +306,10 @@
       <form class="waitlist dark" data-waitlist novalidate>
         <label class="sr-only" for="email-bottom">Your email address</label>
         <input id="email-bottom" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <div class="device" role="radiogroup" aria-label="Your phone">
+          <label><input type="radio" name="device" value="Android">Android</label>
+          <label><input type="radio" name="device" value="IPhone">iPhone</label>
+        </div>
         <button type="submit">Join the waitlist</button>
       </form>
       <p class="status" role="status" aria-live="polite"></p>

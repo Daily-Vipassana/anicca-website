@@ -22,8 +22,8 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 ## Waitlist
 
-- The form only asks for an email.
-- `site/waitlist.js` posts it to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`). Responses go to Aman's Google Sheet, and Google emails him on every signup.
+- The form asks for an email and the visitor's phone (Android or iPhone). On a phone the choice is hidden and filled in from the phone; on a laptop a Mac starts on iPhone, anything else on Android.
+- `site/waitlist.js` posts both to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`, `WAITLIST.deviceEntryId`). Both questions are required there, so a missing one makes Google drop the signup. Responses go to Aman's Google Sheet, and Google emails him on every signup.
 
 ## Checks (CI runs them on every PR)
 

@@ -1,13 +1,21 @@
-// Waitlist: sends the email to a Google Form, so every signup lands in a Google Sheet
-// and Google emails the owner. Visitors never leave this page.
+// Waitlist: sends the email and phone (Android or iPhone) to a Google Form, so every
+// signup lands in a Google Sheet and Google emails the owner. Visitors never leave this page.
 //
-// To connect a form: open the form's "pre-filled link", type any email, and copy
-//   - the form id:   https://docs.google.com/forms/d/e/<FORM_ID>/viewform
-//   - the field id:  ...&entry.<NUMBER>=...
+// To connect a form: open the form's "pre-filled link", fill in every question, and copy
+//   - the form id:    https://docs.google.com/forms/d/e/<FORM_ID>/viewform
+//   - the field ids:  ...&entry.<NUMBER>=...
+// The radio values in index.html must match the form's choices exactly ("IPhone").
 const WAITLIST = {
   formId: "1FAIpQLScVWrf9AfAHy9X4Esl0uVHkCX2ROxpZrLT9o7O--UstPvYeQQ",
   entryId: "entry.1998757039", // the "Email" question
+  deviceEntryId: "entry.1373344732", // the "Your device" question
 };
+
+// On a phone we know the answer, so the choice is hidden. On a laptop we guess
+// (Mac: iPhone, anything else: Android) and the visitor can change it.
+const UA = navigator.userAgent;
+const PHONE = /Android/.test(UA) ? "Android" : /iPhone/.test(UA) ? "IPhone" : null;
+const GUESS = PHONE || (/Macintosh/.test(UA) ? "IPhone" : "Android");
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TICK =
@@ -29,8 +37,10 @@ function show(status, text, ok) {
 
 for (const form of document.querySelectorAll("[data-waitlist]")) {
   const status = form.nextElementSibling;
-  const input = form.querySelector("input");
-  const button = form.querySelector("button");
+  const input = form.querySelector("input[type=email]");
+  const button = form.querySelector("button[type=submit]");
+  form.querySelector(`[name=device][value=${GUESS}]`).defaultChecked = true;
+  form.querySelector(".device").hidden = Boolean(PHONE);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -42,7 +52,10 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
     }
     button.disabled = true;
     try {
-      const body = new URLSearchParams({ [WAITLIST.entryId]: email });
+      const body = new URLSearchParams({
+        [WAITLIST.entryId]: email,
+        [WAITLIST.deviceEntryId]: form.elements.device.value,
+      });
       // Google Forms does not send CORS headers; no-cors still delivers the response.
       await fetch(`https://docs.google.com/forms/d/e/${WAITLIST.formId}/formResponse`, {
         method: "POST",
@@ -62,5 +75,5 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
 // On laptops, put the cursor in the top email box when the page opens.
 // Not on phones: it would open the keyboard and cover the page.
 if (matchMedia("(min-width: 641px) and (pointer: fine)").matches) {
-  document.querySelector("[data-waitlist] input")?.focus({ preventScroll: true });
+  document.querySelector("[data-waitlist] input[type=email]")?.focus({ preventScroll: true });
 }
