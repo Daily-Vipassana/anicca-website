@@ -1,11 +1,16 @@
 ---
 name: website-mockups
-description: Before any visible change to dailyvipassana.org (layout, section, copy, colour, image, form behaviour), mock it up in the Claude Design canvas artifact, get Aman's approval, and save the approved mockup in design/mockups/. Use for every website feature or copy change, before touching site/.
+description: Before any visible change to dailyvipassana.org (layout, section, copy, colour, image, form behaviour), mock it up (in the Claude Design canvas, or by copying an existing mockup page in design/mockups/), get Aman's approval, and save the approved mockup in design/mockups/. Use for every website feature or copy change, before touching site/.
 ---
 
 # Website mockups first
 
-No change to `site/` that people can see until Aman has approved a mockup of it in the Claude Design canvas, and that mockup is saved in this repo.
+No change to `site/` that people can see until Aman has approved a mockup of it, and that mockup is saved in this repo.
+
+There are two ways to make the mockup:
+
+- **The Claude Design canvas** (steps 1 to 4). Only for people who can open Aman's canvas.
+- **A copy of an existing mockup page** (step 6). For everyone else.
 
 ## 0. Read first
 
@@ -53,3 +58,27 @@ node design/tools/export.mjs --source <folder> --page landing --blocks blocks --
 - Make `site/` match the approved mockup exactly: same copy, same images, same order.
 - Put the mockup and the site change in the same PR, and link `design/mockups/<feature>/index.md` in the PR description.
 - CI fails a PR that changes `site/` without a change under `design/mockups/`. Only Aman can override it, with the label `no-mockup-needed` (for fixes nobody can see).
+
+## 6. The other way: copy an existing mockup page
+
+Use this when you cannot open the canvas.
+
+1. Find the issue for the change. Copy the closest page from `design/mockups/` into a new folder named after the change:
+
+   ```bash
+   mkdir -p design/mockups/<feature>/png
+   cp design/mockups/privacy/01-flow-1.html design/mockups/<feature>/01-<what-it-shows>.html
+   ```
+
+   For the main page, copy `design/mockups/landing/01-landing-page.html`.
+2. Open the copy in a browser and edit it in a text editor. Each screen is one `<figure class="screen">`. The laptop screen is 1280 px wide and the phone screen is 390 px wide. Change both the laptop screen and the phone screen. Follow the checklist in step 2.
+3. Save a picture of every screen into `png/`:
+
+   ```bash
+   cd design/tools && npm install && npx playwright install chromium && cd ../..   # first time only
+   node design/tools/shots.mjs design/mockups/<feature>/01-<what-it-shows>.html
+   ```
+
+4. Write `design/mockups/<feature>/index.md` like `design/mockups/privacy/index.md`: a title, a link to the page and one link per picture.
+5. Post the pictures on the issue and ask Aman to approve them. Change things until he says yes.
+6. Add `Approved by Aman on YYYY-MM-DD` at the top of `index.md`, then go to step 5.

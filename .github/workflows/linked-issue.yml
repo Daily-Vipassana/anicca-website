@@ -1,0 +1,26 @@
+name: linked-issue
+
+# Every PR must link the issue it solves. Runs again when the description is edited.
+# Kept apart from checks.yml so editing the description does not re-run those checks.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  linked-issue:
+    name: PR links the issue it solves
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Description has "Fixes #<number>"
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          body=$(printf '%s' "$PR_BODY" | perl -0pe 's/<!--.*?-->//gs')
+          if printf '%s' "$body" | grep -qiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):? *(#[0-9]+|https://github\.com/[^/ ]+/[^/ ]+/issues/[0-9]+)'; then
+            echo "OK"; exit 0
+          fi
+          echo "::error::Link the issue this PR solves in the description, for example: Fixes #12"
+          exit 1

@@ -7,4 +7,6 @@
   - `png/` — images of each screen
   - `source/` — raw design canvas files, to reopen and edit in Claude Design
 
-Change the mockup first, get Aman's approval, then change the page.
+Change the mockup first, get Aman's approval, then change the page. Without access to the Claude Design canvas, copy an existing page instead: see step 6 of `.claude/skills/website-mockups/SKILL.md`.
+
+- `tools/export.mjs` saves a canvas page as the files above. `tools/shots.mjs` saves pictures of a copied page.
