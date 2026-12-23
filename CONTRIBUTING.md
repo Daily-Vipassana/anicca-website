@@ -47,4 +47,4 @@ npm run check
 
 ## Licence
 
-The code is under the MIT licence, with extra terms that forbid using it to train AI. Your contributions come under the same licence. See [LICENSE](LICENSE).
+The code is under the MIT NON-AI License, which forbids using it to train AI. Your contributions come under the same licence. See [LICENSE](LICENSE).

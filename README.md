@@ -22,4 +22,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start.
 
 ## Licence
 
-MIT, with extra terms: the code may not be used to train AI. See [LICENSE](LICENSE).
+MIT NON-AI License: the code may not be used to train AI. See [LICENSE](LICENSE).
