@@ -8,7 +8,7 @@ Choose an open issue from https://github.com/Daily-Vipassana/anicca-website/issu
 
 ## 2. Make a mockup first
 
-Any change people can see on the website starts with a mockup. Aman approves it on the issue before anyone changes `site/`. How to make one: [`.claude/skills/website-mockups/SKILL.md`](.claude/skills/website-mockups/SKILL.md), step 6.
+Any change people can see on the website starts with a mockup. Aman approves it on the issue before anyone changes `site/`. How to make one: [`.claude/skills/website-mockups/SKILL.md`](.claude/skills/website-mockups/SKILL.md), step 5.
 
 ## 3. Turn on the commit check
 
