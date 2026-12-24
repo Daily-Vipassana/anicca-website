@@ -1,6 +1,6 @@
 # dailyvipassana.org
 
-Landing page for [**Anicca**](https://dailyvipassana.org) (impermanence), a free and open-source app to help Vipassana meditators maintain their regular practice.
+The landing page for [**Anicca**](https://dailyvipassana.org) (impermanence), a free and open-source app to help Vipassana meditators maintain their regular practice. The code for the app itself is in a separate repo [here](https://github.com/Daily-Vipassana/anicca-app).
 
 > [!NOTE]
 > It is not affiliated with dhamma.org or Vipassana Research Institute (VRI).
