@@ -14,7 +14,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 - The design system is in `design/system/` (tokens, Inter, the dawn/dusk skies, the diya logo).
   Colours here are CSS variables at the top of `index.html` and must match `design/system/tokens.json`.
-- The approved mockups are in `design/mockups/landing/`. **Mockup first, always:** every visible change starts in the Claude Design canvas, gets Aman's approval, and is saved under `design/mockups/` (skill: `.claude/skills/website-mockups`). Then change the page.
+- The approved mockups are in `design/mockups/landing/`. **Mockup first, always:** every visible change starts with a mockup (in Claude Design, or as an HTML page in Codex, Cursor or another tool), gets Aman's approval, and is saved under `design/mockups/` (skill: `.claude/skills/website-mockups`). Then change the page.
 - Calm and spiritual, never gamified. **Do not mention goals, scores or competition.**
 - Very few words. No full stops on one-liners. Plain words, no jargon.
 - The unofficial line appears once, centred in the footer: "Unofficial. Not affiliated with Dhamma.org".
@@ -23,19 +23,28 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 ## Waitlist
 
 - The form asks for an email and the visitor's phone (Android or iPhone). On a phone the choice is hidden and filled in from the phone; on a laptop a Mac starts on iPhone, anything else on Android.
-- `site/waitlist.js` posts both to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`, `WAITLIST.deviceEntryId`). Both questions are required there, so a missing one makes Google drop the signup. Responses go to Aman's Google Sheet, and Google emails him on every signup.
+- `site/waitlist.js` posts both to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`, `WAITLIST.deviceEntryId`). Both questions are required there, so a missing one makes Google drop the signup. Responses go to the project's Google Sheet, and Google sends an email on every signup.
+- The form sends only on dailyvipassana.org. Anywhere else (your computer, a preview) it shows "You're on the list" and sends nothing.
 
 ## Checks (CI runs them on every PR)
 
 | Command | Does |
 |---|---|
 | `npm run validate` | Valid HTML |
+| `npm test` | The tests in `tests/`, in a real browser. Pictures of the pages are compared with `tests/screens/` in CI only. First time: `npx playwright install chromium` |
 | lychee (CI only) | No broken links |
 | Mockup check (CI only) | A PR that changes `site/` must also change `design/mockups/` (override label `no-mockup-needed`, only Aman adds it) |
+| Linked issue check (CI only) | The PR description links an issue, e.g. `Fixes #12` |
+| Secrets check (CI only, gitleaks) | No secrets in the PR's commits |
+| Commit check (`scripts/hooks/pre-commit`) | Stops a commit that adds a password, a key or a token. Turn it on once: `git config core.hooksPath scripts/hooks` (needs gitleaks) |
 
 After a merge, check the live page on a phone and a laptop.
 
 ## Git
 
 - Branch, open a PR, wait for green checks. Never push to `main`. Only Aman merges.
+- Before opening a PR, find every open issue it solves: `gh issue list --state open --search "<keywords>"`. Link each one in the description with `Fixes #<number>`.
+- If no issue exists, create one first, then link it. Title: what changes and where, in plain words. Body: "What happens today", "What to build", "Notes", as in `.github/ISSUE_TEMPLATE/issue.md`.
+- Fill in `.github/PULL_REQUEST_TEMPLATE.md`.
+- How people outside the project contribute: `CONTRIBUTING.md`.
 - Commit messages in the imperative.

@@ -1,8 +1,10 @@
 name: checks
 
-# Every PR: valid HTML and no broken links.
+# Every PR: valid HTML, the tests, no broken links and no secrets.
 on:
   pull_request:
+    # labeled: the no-mockup-needed label takes effect without a new push.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -31,7 +33,31 @@ jobs:
           fi
           echo "OK"
 
-  validate:
+  gitleaks:
+    name: No secrets in the commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        env:
+          VERSION: 8.30.1
+          # From gitleaks_8.30.1_checksums.txt on the release page.
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/${file}"
+          echo "${SHA256}  ${file}" | sha256sum -c -
+          tar -xzf "$file" gitleaks
+      - name: Scan this PR's commits
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: ./gitleaks git --log-opts="$(git merge-base "$BASE" HEAD)..HEAD" --redact --no-banner
+
+  html:
+    name: Valid HTML
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -40,12 +66,53 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Valid HTML
-        run: npm run validate
-      - name: No broken links
-        uses: lycheeverse/lychee-action@v2
+      - run: npm run validate
+
+  links:
+    name: No broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
         with:
           # Skipped: Google Forms, and the site's own domain (not live until deployed).
           args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html site/privacy/index.html site/changelog/index.html
           fail: true
 
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=tests
+
+  pictures:
+    name: Pages look the same as the saved pictures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=pictures
+      # When the pictures differ, save new ones so the contributor can add them to the PR.
+      - name: Save new page pictures
+        if: failure()
+        run: npx playwright test --project=pictures --update-snapshots || true
+      - name: Upload the pictures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: page-pictures
+          path: |
+            tests/screens/
+            test-results/

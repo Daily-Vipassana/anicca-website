@@ -57,11 +57,14 @@ for (const form of document.querySelectorAll("[data-waitlist]")) {
         [WAITLIST.deviceEntryId]: form.elements.device.value,
       });
       // Google Forms does not send CORS headers; no-cors still delivers the response.
-      await fetch(`https://docs.google.com/forms/d/e/${WAITLIST.formId}/formResponse`, {
-        method: "POST",
-        mode: "no-cors",
-        body,
-      });
+      // Only the live site sends. Anywhere else nothing is sent, so test signups never reach the sheet.
+      if (["dailyvipassana.org", "www.dailyvipassana.org"].includes(location.hostname)) {
+        await fetch(`https://docs.google.com/forms/d/e/${WAITLIST.formId}/formResponse`, {
+          method: "POST",
+          mode: "no-cors",
+          body,
+        });
+      }
       form.reset();
       show(status, "You're on the list", true);
     } catch {
