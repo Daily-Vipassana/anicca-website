@@ -7,4 +7,9 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/screens/{arg}{ext}",
   ignoreSnapshots: !process.env.CI,
   reporter: process.env.CI ? "list" : "line",
+  // CI shows these as two separate checks.
+  projects: [
+    { name: "tests", testIgnore: /screens\.test/ },
+    { name: "pictures", testMatch: /screens\.test/ },
+  ],
 });

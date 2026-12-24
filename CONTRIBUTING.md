@@ -43,7 +43,7 @@ It checks the HTML and runs the tests in `tests/`.
 
 CI also compares each page, at laptop and phone width, with the saved pictures in `tests/screens/`. If you changed how a page looks, that check fails. Then:
 
-1. Open the failed check on the pull request, and download `page-pictures` under Artifacts.
+1. On the pull request, open the failed check "Pages look the same as the saved pictures", go to its summary, and download `page-pictures` under Artifacts.
 2. In `test-results/` inside it, look at the `-diff.png` pictures. The changes are marked in red. Make sure they are only the ones you meant.
 3. Copy the pictures from `tests/screens/` inside it into `tests/screens/` in your branch, and push them.
 

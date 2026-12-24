@@ -56,7 +56,8 @@ jobs:
           BASE: origin/${{ github.base_ref }}
         run: ./gitleaks git --log-opts="$(git merge-base "$BASE" HEAD)..HEAD" --redact --no-banner
 
-  validate:
+  html:
+    name: Valid HTML
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -65,14 +66,48 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Valid HTML
-        run: npm run validate
-      - name: Tests
-        run: npx playwright install --with-deps chromium && npm test
-      # When the page pictures differ, save new ones so the contributor can add them to the PR.
+      - run: npm run validate
+
+  links:
+    name: No broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # Skipped: Google Forms, and the site's own domain (not live until deployed).
+          args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html site/privacy/index.html site/changelog/index.html
+          fail: true
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=tests
+
+  pictures:
+    name: Pages look the same as the saved pictures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=pictures
+      # When the pictures differ, save new ones so the contributor can add them to the PR.
       - name: Save new page pictures
         if: failure()
-        run: npx playwright test screens --update-snapshots || true
+        run: npx playwright test --project=pictures --update-snapshots || true
       - name: Upload the pictures
         if: failure()
         uses: actions/upload-artifact@v7
@@ -81,10 +116,3 @@ jobs:
           path: |
             tests/screens/
             test-results/
-      - name: No broken links
-        uses: lycheeverse/lychee-action@v2
-        with:
-          # Skipped: Google Forms, and the site's own domain (not live until deployed).
-          args: --no-progress --root-dir ${{ github.workspace }}/site --exclude 'docs.google.com' --exclude 'dailyvipassana.org' site/index.html site/privacy/index.html site/changelog/index.html
-          fail: true
-
