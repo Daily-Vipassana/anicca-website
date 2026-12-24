@@ -1,6 +1,8 @@
 # Contributing to dailyvipassana.org
 
-Thank you for helping. This repo is the website. For the app, read the [app's guide](https://github.com/Daily-Vipassana/anicca-app/blob/main/CONTRIBUTING.md).
+In Vipassana, seva, giving your time to serve others, is part of the practice. The Buddha taught that the gift of Dhamma is the highest gift. Helping others keep up their daily practice is one way to give it. Thank you for your seva.
+
+This repo is the website. For the app, read the [app's guide](https://github.com/Daily-Vipassana/anicca-app/blob/main/CONTRIBUTING.md).
 
 ## 1. Pick an issue
 
