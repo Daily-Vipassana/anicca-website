@@ -35,8 +35,11 @@ Open http://localhost:4173 to see the page.
 Before you open a pull request, run:
 
 ```bash
+npx playwright install chromium   # first time only
 npm run check
 ```
+
+It checks the HTML and runs the waitlist form tests in `tests/`.
 
 ## 5. Open a pull request
 

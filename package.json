@@ -1,13 +1,15 @@
 {
   "name": "anicca-website",
   "private": true,
-  "description": "dailyvipassana.org \u2014 landing page for the Anicca app",
+  "description": "dailyvipassana.org — landing page for the Anicca app",
   "scripts": {
     "serve": "npx --yes serve site -l 4173",
     "validate": "html-validate site/index.html site/privacy/index.html site/changelog/index.html",
-    "check": "npm run validate"
+    "check": "npm run validate && npm test",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "html-validate": "11.29.0"
+    "html-validate": "11.29.0",
+    "playwright": "1.63.0"
   }
 }

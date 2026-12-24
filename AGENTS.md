@@ -31,6 +31,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 | Command | Does |
 |---|---|
 | `npm run validate` | Valid HTML |
+| `npm test` | The waitlist form tests in `tests/`, in a real browser (first time: `npx playwright install chromium`) |
 | lychee (CI only) | No broken links |
 | Mockup check (CI only) | A PR that changes `site/` must also change `design/mockups/` (override label `no-mockup-needed`, only Aman adds it) |
 | Linked issue check (CI only) | The PR description links an issue, e.g. `Fixes #12` |
