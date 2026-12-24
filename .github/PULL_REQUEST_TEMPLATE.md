@@ -8,7 +8,8 @@ Fixes #<!-- The number of the issue this PR solves. One "Fixes #<number>" line p
 
 ## Before you ask for a review
 - [ ] I reviewed my code and checked the change works for all edge cases
-- [ ] `npm run check` passes
+- [ ] Tests added or updated for every change, with new pictures in `tests/screens/` if a page looks different
+- [ ] All tests pass: `npm run check` on my computer and every check on this PR
 - [ ] Checked the page at laptop width (1280 px) and phone width (390 px)
 - [ ] The page matches the approved mockup
 
