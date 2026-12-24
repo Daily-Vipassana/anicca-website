@@ -1,7 +1,17 @@
 #!/usr/bin/env node
-// Saves a picture of every screen in a mockup page, at the screen's own width (1280 or 390 px), at 2x like export.mjs.
-// Usage: node design/tools/shots.mjs design/mockups/<feature>/01-<name>.html
-// Writes design/mockups/<feature>/png/01-<screen id>.png. Needs Playwright (see export.mjs).
+// Saves a picture of every screen in a website mockup page.
+//
+// Why: each mockup in design/mockups/<feature>/ needs pictures, so the change can be
+// shown on its issue and linked from the mockup's index.md without opening the HTML.
+//
+// What it does: opens the mockup page in a browser, finds each screen (each
+// <figure class="screen">), and saves it at its own width (1280 px laptop, 390 px phone),
+// at double resolution so the pictures stay sharp.
+//
+// Run it from the repo root:
+//   node design/tools/save-mockup-pictures.mjs design/mockups/<feature>/01-<name>.html
+// It writes design/mockups/<feature>/png/01-<screen id>.png.
+// First time only: cd design/tools && npm install && npx playwright install chromium
 import { chromium } from 'playwright';
 import { resolve, dirname, basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';

@@ -43,7 +43,7 @@ Each screen is one `<figure class="screen">`. The laptop screen is 1280 px wide 
 
    ```bash
    cd design/tools && npm install && npx playwright install chromium && cd ../..   # first time only
-   node design/tools/shots.mjs design/mockups/<feature>/01-<what-it-shows>.html
+   node design/tools/save-mockup-pictures.mjs design/mockups/<feature>/01-<what-it-shows>.html
    ```
 
 2. Write `design/mockups/<feature>/index.md` like `design/mockups/privacy/index.md`: a title, a link to the page and one link per picture.

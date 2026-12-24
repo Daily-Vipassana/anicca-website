@@ -9,4 +9,4 @@
 
 Change the mockup first, get Aman's approval, then change the page. How to make a mockup: `.claude/skills/website-mockups/SKILL.md`.
 
-- `tools/export.mjs` saves a canvas page as the files above. `tools/shots.mjs` saves pictures of a mockup page.
+- `tools/export.mjs` saves a canvas page as the files above. `tools/save-mockup-pictures.mjs` saves a picture of each screen in a mockup page.
