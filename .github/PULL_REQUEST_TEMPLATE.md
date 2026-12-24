@@ -13,5 +13,5 @@ Fixes #<!-- The number of the issue this PR solves. One "Fixes #<number>" line p
 - [ ] The page matches the approved mockup
 
 ## How to check it
-<!-- Steps for Aman: run npm ci and npm run serve, open http://localhost:4173, then … -->
+<!-- Steps to test it: run npm ci and npm run serve, open http://localhost:4173, then … -->
 1.
