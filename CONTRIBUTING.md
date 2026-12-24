@@ -1,26 +1,28 @@
-# Contributing to dailyvipassana.org
+# Contributing Guide
 
-Thank you for helping. This repo is the website. For the app, read the [app's guide](https://github.com/Daily-Vipassana/anicca-app/blob/main/CONTRIBUTING.md).
+Every Vipassana meditator learns that seva, giving your time to serve others, is an essential part of developing further in Dhamma. The Buddha taught that the gift of Dhamma is the highest gift. Helping others keep up their daily practice is one way to give it. Thank you for choosing to donate your time, effort and care.
 
-## 1. Pick an issue
+This repository contains the code for the website. The code for the app is [here](https://github.com/Daily-Vipassana/anicca-app).
 
-Choose an open issue from https://github.com/Daily-Vipassana/anicca-website/issues. Comment on it before you start, so two people do not do the same work.
+## 1. Pick an issue or create one
+
+Choose an existing issue from the [Issues page](https://github.com/Daily-Vipassana/anicca-website/issues) that you want to take up or add a new issue suggesting a new feature or reporting a bug. Comment on it indicating your intent before you start, so two people do not do the same work.
 
 ## 2. Make a mockup first
 
-Any change people can see on the website starts with a mockup. Aman approves it on the issue before anyone changes `site/`. How to make one: [`.claude/skills/website-mockups/SKILL.md`](.claude/skills/website-mockups/SKILL.md).
+Any change to the UI requires a mockup first, which is then reviewed and we suggest starting to build it only after it is approved to ensure the best use of your time. The repo already contains a [skill](.claude/skills/website-mockups/SKILL.md) for building a mockup that adheres to the app's design system which you can use with your preferred AI coding agent.
 
-## 3. Turn on the commit check
+## 3. Set up pre-commit checks
 
-Install gitleaks (https://github.com/gitleaks/gitleaks#installing; on a Mac: `brew install gitleaks`), then run this once in your copy of the repo:
+Pre-commit checks run before you commit any code to the repository and flag any issues for you to resolve before committing.
+
+Install `gitleaks` (https://github.com/gitleaks/gitleaks#installing). Then, run this once in your clone of the repo:
 
 ```bash
 git config core.hooksPath scripts/hooks
 ```
 
-From then on, every commit is checked. A commit that adds a password, a key or a token is stopped.
-
-## 4. Make the change
+## 4. Test changes locally
 
 ```bash
 npm ci
@@ -32,28 +34,23 @@ Open http://localhost:4173 to see the page.
 > [!NOTE]
 > The waitlist form sends signups only on dailyvipassana.org. Locally it shows "You're on the list" but sends nothing.
 
-Before you open a pull request, run:
+## 5. Open a pull request
 
-```bash
-npx playwright install chromium   # first time only
-npm run check
-```
+- Before you open a pull request, run:
 
-It checks the HTML and runs the tests in `tests/`.
+  ```bash
+  npx playwright install chromium   # first time only
+  npm run check
+  ```
+
+  It checks the HTML and runs the tests.
+  
+- Always work on a branch. Never try to push to `main`.
+- Fill the pull request (PR) template that is shown when you create a new PR.
+- Link every issue the PR solves with a line like `Fixes #12`. A CI check fails the PR without one.
 
 CI also compares each page, at laptop and phone width, with the saved pictures in `tests/screens/`. If you changed how a page looks, that check fails. Then:
 
-1. On the pull request, open the failed check "Pages look the same as the saved pictures", go to its summary, and download `page-pictures` under Artifacts.
+1. On the PR, open the failed check "Pages look the same as the saved pictures", go to its summary, and download `page-pictures` under Artifacts.
 2. In `test-results/` inside it, look at the `-diff.png` pictures. The changes are marked in red. Make sure they are only the ones you meant.
 3. Copy the pictures from `tests/screens/` inside it into `tests/screens/` in your branch, and push them.
-
-## 5. Open a pull request
-
-- Work on a branch. Never push to `main`.
-- Fill in the pull request template.
-- Link every issue the pull request solves with a line like `Fixes #12`. A check fails the pull request without one.
-- Only Aman merges.
-
-## Licence
-
-The code is under the MIT NON-AI License, which forbids using it to train AI. Your contributions come under the same licence. See [LICENSE](LICENSE).

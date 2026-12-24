@@ -1,24 +1,29 @@
 # dailyvipassana.org
 
-Landing page for [**Anicca**](https://dailyvipassana.org) (impermanence), a free and open source app to keep your Vipassana practice alive.
+Landing page for [**Anicca**](https://dailyvipassana.org) (impermanence), a free and open-source app to help Vipassana meditators maintain their regular practice.
 
-Unofficial. Not affiliated with Dhamma.org.
+> [!NOTE]
+> It is not affiliated with dhamma.org or Vipassana Research Institute (VRI).
 
-## Run it locally
+## Running it locally
 
 ```bash
 npm ci
 npm run serve
 ```
 
-Then open http://localhost:4173.
+Then, open http://localhost:4173.
 
 > [!NOTE]
 > The waitlist form sends signups only on dailyvipassana.org. Locally it shows "You're on the list" but sends nothing.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start.
+If you want to contribute to this repository through code, please read the [Contributing Guidelines](CONTRIBUTING.md) before you start.
+
+## Community
+
+Join the Sangha of fellow meditators and help build this together: https://chat.whatsapp.com/GWJlmDoYJ622R5AlVxKHg3?mode=gi_t
 
 ## Licence
 
