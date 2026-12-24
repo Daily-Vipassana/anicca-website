@@ -10,7 +10,7 @@ Choose an existing issue from the [Issues page](https://github.com/Daily-Vipassa
 
 ## 2. Make a mockup first
 
-Any change to the UI require a mockup first, which is then reviewed and we suggest starting to build it only after it is approved to ensure the best use of your time. The repo already contains a [skill](.claude/skills/website-mockups/SKILL.md) for building a mockup that adheres to the app's design system which you can use with your preferred AI coding agent.
+Any change to the UI requires a mockup first, which is then reviewed and we suggest starting to build it only after it is approved to ensure the best use of your time. The repo already contains a [skill](.claude/skills/website-mockups/SKILL.md) for building a mockup that adheres to the app's design system which you can use with your preferred AI coding agent.
 
 ## 3. Set up pre-commit checks
 
