@@ -1,6 +1,6 @@
 name: checks
 
-# Every PR: valid HTML, the waitlist form tests, page pictures, no broken links and no secrets.
+# Every PR: valid HTML, the tests, no broken links and no secrets.
 on:
   pull_request:
     # labeled: the no-mockup-needed label takes effect without a new push.
@@ -67,7 +67,7 @@ jobs:
       - run: npm ci
       - name: Valid HTML
         run: npm run validate
-      - name: Waitlist form and page picture tests
+      - name: Tests
         run: npx playwright install --with-deps chromium && npm test
       # When the page pictures differ, save new ones so the contributor can add them to the PR.
       - name: Save new page pictures

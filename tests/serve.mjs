@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 
 const SITE = new URL("../site/", import.meta.url);
-const TYPES = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", png: "image/png", woff2: "font/woff2" };
+const TYPES = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", png: "image/png", webp: "image/webp", woff2: "font/woff2" };
 
 export async function open(browser, address, options = {}) {
   const context = await browser.newContext(options);
