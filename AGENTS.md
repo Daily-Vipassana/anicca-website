@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Rules for any AI agent or person working on **dailyvipassana.org**, the landing page for the Anicca app.
-Owner: Aman (`@dalmia`). The app itself lives in a separate repo, [anicca-app](https://github.com/Daily-Vipassana/anicca-app).
+Code owners: listed in `.github/CODEOWNERS`. The app itself lives in a separate repo, [anicca-app](https://github.com/Daily-Vipassana/anicca-app).
 
 ## What this is
 
@@ -14,7 +14,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 - The design system is in `design/system/` (tokens, Inter, the dawn/dusk skies, the diya logo).
   Colours here are CSS variables at the top of `index.html` and must match `design/system/tokens.json`.
-- The approved mockups are in `design/mockups/landing/`. **Mockup first, always:** every visible change starts with a mockup (in Claude Design, or as an HTML page in Codex, Cursor or another tool), gets Aman's approval, and is saved under `design/mockups/` (skill: `.claude/skills/website-mockups`). Then change the page.
+- The approved mockups are in `design/mockups/landing/`. **Mockup first, always:** every visible change starts with a mockup (in Claude Design, or as an HTML page in Codex, Cursor or another tool), gets approved by one of the code owners, and is saved under `design/mockups/` (skill: `.claude/skills/website-mockups`). Then change the page.
 - Calm and spiritual, never gamified. **Do not mention goals, scores or competition.**
 - Very few words. No full stops on one-liners. Plain words, no jargon.
 - The unofficial line appears once, centred in the footer: "Unofficial. Not affiliated with Dhamma.org".
@@ -33,7 +33,7 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 | `npm run validate` | Valid HTML |
 | `npm test` | The tests in `tests/`, in a real browser. Pictures of the pages are compared with `tests/screens/` in CI only. First time: `npx playwright install chromium` |
 | lychee (CI only) | No broken links |
-| Mockup check (CI only) | A PR that changes `site/` must also change `design/mockups/` (override label `no-mockup-needed`, only Aman adds it) |
+| Mockup check (CI only) | A PR that changes `site/` must also change `design/mockups/` (override label `no-mockup-needed`, only the code owners add it) |
 | Linked issue check (CI only) | The PR description links an issue, e.g. `Fixes #12` |
 | Secrets check (CI only, gitleaks) | No secrets in the PR's commits |
 | Commit check (`scripts/hooks/pre-commit`) | Stops a commit that adds a password, a key or a token. Turn it on once: `git config core.hooksPath scripts/hooks` (needs gitleaks) |
@@ -42,7 +42,7 @@ After a merge, check the live page on a phone and a laptop.
 
 ## Git
 
-- Branch, open a PR, wait for green checks. Never push to `main`. Only Aman merges.
+- Branch, open a PR, wait for green checks. Never push to `main`. Only the code owners merge.
 - Before opening a PR, find every open issue it solves: `gh issue list --state open --search "<keywords>"`. Link each one in the description with `Fixes #<number>`.
 - If no issue exists, create one first, then link it. Title: what changes and where, in plain words. Body: "What happens today", "What to build", "Notes", as in `.github/ISSUE_TEMPLATE/issue.md`.
 - Fill in `.github/PULL_REQUEST_TEMPLATE.md`.
