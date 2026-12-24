@@ -7,6 +7,6 @@
   - `png/` — images of each screen
   - `source/` — raw design canvas files, to reopen and edit in Claude Design
 
-Change the mockup first, get Aman's approval, then change the page. How to make a mockup: `.claude/skills/website-mockups/SKILL.md`.
+Change the mockup first, get it approved by one of the code owners, then change the page. How to make a mockup: `.claude/skills/website-mockups/SKILL.md`.
 
 - `tools/export.mjs` saves a canvas page as the files above. `tools/save-mockup-pictures.mjs` saves a picture of each screen in a mockup page.
