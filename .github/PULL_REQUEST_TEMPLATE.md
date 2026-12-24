@@ -7,7 +7,7 @@ Fixes #<!-- The number of the issue this PR solves. One "Fixes #<number>" line p
 <!-- Link design/mockups/<feature>/index.md. Write "No visible change" if nothing on the page looks different. -->
 
 ## Before you ask for a review
-- [ ] I read my whole diff, line by line
+- [ ] I reviewed my code and checked the change works, edge cases included
 - [ ] `npm run check` passes
 - [ ] Checked the page at laptop width (1280 px) and phone width (390 px)
 - [ ] The page matches the approved mockup
