@@ -1,32 +1,33 @@
 ---
 name: website-mockups
-description: Before any visible change to dailyvipassana.org (layout, section, copy, colour, image, form behaviour), make a mockup of it (in the Claude Design canvas, or by copying an existing mockup page in design/mockups/) and save it in design/mockups/. Use for every website feature or copy change, before touching site/.
+description: Before any visible change to dailyvipassana.org (layout, section, copy, colour, image, form behaviour), make a mockup of it (in Claude Design, or as an HTML page in Codex, Cursor or another tool) and save it in design/mockups/. Use for every website feature or copy change, before touching site/.
 ---
 
 # Website mockups first
 
 Every change to `site/` that people can see starts with a mockup saved in this repo.
 
-There are two ways to make the mockup:
-
-- **The Claude Design canvas** (steps 1 to 3). Only for people who can open the canvas.
-- **A copy of an existing mockup page** (step 5). For everyone else.
-
 ## 0. Read first
 
+- `design/system/design-system.md` and `design/system/tokens.json`: the only colours, fonts, sizes and components to use
 - `AGENTS.md`: tone and copy rules (calm, spiritual, never gamified; very few words; no full stops on one-liners)
-- `design/system/design-system.md` and `design/system/tokens.json`: the only colours, fonts and sizes to use
-- `design/mockups/landing/index.html`: the current page. Start from it, don't redesign from scratch.
+- The mockup pages in `design/mockups/`, opened in a browser. They are the current pages, written in HTML, and show how the design system is used. `design/mockups/landing/01-landing-page.html` is the main page.
 
-## 1. Mock it up in the Claude Design canvas
+## 1. Make the mockup
 
-The canvas is a Claude Design artifact: **"Strava for Vipassana — v1 flows"** (https://claude.ai/artifact/GhtAVJTYxEAjvK5uJ52pwK). The website lives on its page **"Landing page · 3 ideas"** (board `L1Phone.dc.html` is the current page). The waitlist confirmation is on **"Waitlist: after signing up"** (board `W1Toast.dc.html`).
+Start from a copy of the closest existing mockup page, don't redesign from scratch:
 
-- **Small change** (copy, one section): edit the existing board `L1Phone.dc.html`.
-- **New idea or several options:** add new boards next to it, one board per option, 1280 px wide, titled plainly ("Option A · …"). For phone layout, add a 390 px board.
-- Reuse the app screens with `<dc-import name="SHome|SPlayer|SDetail" …>`, as the current board does.
-- Fonts: load Inter with the Google Fonts `<link>` in `<helmet>`, as the existing boards do. Never rely on a system font.
-- Edit with the artifact tools: read the board first, use small text edits for small changes, and always pass the live version as the base. Never overwrite boards you didn't change.
+```bash
+mkdir -p design/mockups/<feature>/png
+cp design/mockups/privacy/01-flow-1.html design/mockups/<feature>/01-<what-it-shows>.html
+```
+
+For the main page, copy `design/mockups/landing/01-landing-page.html`.
+
+- **Claude Design:** build the mockup there from the copy, then save it back to the file above as HTML.
+- **Codex, Cursor or another tool:** edit the copy directly.
+
+Each screen is one `<figure class="screen">`. The laptop screen is 1280 px wide and the phone screen is 390 px wide. Change both. For several options, add one screen per option, titled plainly ("Option A · …").
 
 ## 2. Check the mockup
 
@@ -36,43 +37,20 @@ The canvas is a Claude Design artifact: **"Strava for Vipassana — v1 flows"** 
 - [ ] The section blends into its neighbours (no hard background jumps).
 - [ ] It works at 390 px wide as well as 1280 px.
 
-## 3. Save the mockup in the repo
+## 3. Save it in the repo
 
-Download the canvas files you need (`canvas.json` plus the `*.dc.html` boards, including any imported blocks) into one folder, trim `canvas.json` to just those boards, then export:
-
-```bash
-cd design/tools && npm install && npx playwright install chromium   # first time only
-node design/tools/export.mjs --source <folder> --page landing --blocks blocks --out design/mockups/<feature>
-```
-
-- `<feature>` is `landing` when the main page changes. For a new page or flow, use a new short name.
-- The export writes standalone HTML, `png/`, `index.md`/`index.html` and `source/`. Open `index.html` and check every image.
-
-## 4. Then change the site
-
-- Make `site/` match the mockup exactly: same copy, same images, same order.
-- Put the mockup and the site change in the same PR, and link `design/mockups/<feature>/index.md` in the PR description.
-- CI fails a PR that changes `site/` without a change under `design/mockups/`, unless it has the label `no-mockup-needed` (for fixes nobody can see).
-
-## 5. The other way: copy an existing mockup page
-
-Use this when you cannot open the canvas.
-
-1. Copy the closest page from `design/mockups/` into a new folder named after the change:
-
-   ```bash
-   mkdir -p design/mockups/<feature>/png
-   cp design/mockups/privacy/01-flow-1.html design/mockups/<feature>/01-<what-it-shows>.html
-   ```
-
-   For the main page, copy `design/mockups/landing/01-landing-page.html`.
-2. Open the copy in a browser and edit it in a text editor. Each screen is one `<figure class="screen">`. The laptop screen is 1280 px wide and the phone screen is 390 px wide. Change both the laptop screen and the phone screen. Follow the checklist in step 2.
-3. Save a picture of every screen into `png/`:
+1. Save a picture of every screen into `png/`:
 
    ```bash
    cd design/tools && npm install && npx playwright install chromium && cd ../..   # first time only
    node design/tools/shots.mjs design/mockups/<feature>/01-<what-it-shows>.html
    ```
 
-4. Write `design/mockups/<feature>/index.md` like `design/mockups/privacy/index.md`: a title, a link to the page and one link per picture.
-5. Post the pictures on the issue, then go to step 4.
+2. Write `design/mockups/<feature>/index.md` like `design/mockups/privacy/index.md`: a title, a link to the page and one link per picture.
+3. Post the pictures on the issue.
+
+## 4. Then change the site
+
+- Make `site/` match the mockup exactly: same copy, same images, same order.
+- Put the mockup and the site change in the same PR, and link `design/mockups/<feature>/index.md` in the PR description.
+- CI fails a PR that changes `site/` without a change under `design/mockups/`, unless it has the label `no-mockup-needed` (for fixes nobody can see).
