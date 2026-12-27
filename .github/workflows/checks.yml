@@ -93,7 +93,7 @@ jobs:
       - run: npx playwright test --project=tests
 
   pictures:
-    name: Pages look the same as the saved pictures
+    name: The home page looks the same as the saved pictures
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

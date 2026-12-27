@@ -49,8 +49,8 @@ Open http://localhost:4173 to see the page.
 - Fill the pull request (PR) template that is shown when you create a new PR.
 - Link every issue the PR solves with a line like `Fixes #12`. A CI check fails the PR without one.
 
-CI also compares each page, at laptop and phone width, with the saved pictures in `tests/screens/`. If you changed how a page looks, that check fails. Then:
+CI also compares the home page, at laptop and phone width, with the saved pictures in `tests/screens/`. If you changed how it looks, that check fails. Then:
 
-1. On the PR, open the failed check "Pages look the same as the saved pictures", go to its summary, and download `page-pictures` under Artifacts.
+1. On the PR, open the failed check "The home page looks the same as the saved pictures", go to its summary, and download `page-pictures` under Artifacts.
 2. In `test-results/` inside it, look at the `-diff.png` pictures. The changes are marked in red. Make sure they are only the ones you meant.
 3. Copy the pictures from `tests/screens/` inside it into `tests/screens/` in your branch, and push them.
