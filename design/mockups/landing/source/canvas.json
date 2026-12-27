@@ -3,7 +3,7 @@
  "attachments": {},
  "boards": {
   "L1Phone.dc.html": {
-   "h": 4410,
+   "h": 4480,
    "is_interactive": true,
    "page": "landing",
    "title": "Landing page · Laptop on a Mac",
@@ -48,7 +48,7 @@
    "h": 6262,
    "is_interactive": true,
    "page": "landing",
-   "title": "Landing page · Phone",
+   "title": "Landing page · Android phone",
    "w": 390,
    "x": 1400,
    "y": 0
@@ -70,12 +70,21 @@
    "y": 0
   },
   "L1Windows.dc.html": {
-   "h": 4410,
+   "h": 4480,
    "is_interactive": true,
    "page": "landing",
    "title": "Landing page · Laptop on Windows",
    "w": 1280,
    "x": 3790,
+   "y": 0
+  },
+  "L1iPhone.dc.html": {
+   "h": 6192,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing page · iPhone",
+   "w": 390,
+   "x": 5150,
    "y": 0
   }
  },
@@ -83,6 +92,7 @@
   "L1Phone.dc.html",
   "L1Windows.dc.html",
   "L1PhoneMobile.dc.html",
+  "L1iPhone.dc.html",
   "W1Toast.dc.html",
   "SHome.dc.html",
   "SPlayer.dc.html",

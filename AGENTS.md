@@ -22,7 +22,8 @@ Every merge to `main` deploys to GitHub Pages at https://dailyvipassana.org.
 
 ## Waitlist
 
-- The form asks for an email and the visitor's phone (Android or iPhone). On a phone the choice is hidden and filled in from the phone; on a laptop a Mac starts on iPhone, anything else on Android.
+- The form asks for the visitor's phone (Android or iPhone) first. On a phone the choice is hidden and filled in from the phone; on a laptop a Mac starts on iPhone, anything else on Android.
+- iPhone: the app is on the App Store, so the form shows Apple's "Download on the App Store" badge (`site/assets/app-store-badge.svg`) instead of the email box. Android: the form asks for an email to join the waitlist.
 - `site/waitlist.js` posts both to a Google Form (`WAITLIST.formId`, `WAITLIST.entryId`, `WAITLIST.deviceEntryId`). Both questions are required there, so a missing one makes Google drop the signup. Responses go to the project's Google Sheet, and Google sends an email on every signup.
 - The form sends only on dailyvipassana.org. Anywhere else (your computer, a preview) it shows "You're on the list" and sends nothing.
 
