@@ -77,7 +77,13 @@
   .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(160px, 26vw, 360px); z-index: 2; }
 
   /* Waitlist form */
-  .waitlist { display: inline-flex; gap: 12px; margin-top: 40px; max-width: 100%; }
+  .waitlist { display: inline-flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 40px; max-width: 100%; }
+  .waitlist .fields { display: flex; gap: 12px; max-width: 100%; }
+  /* iPhone picked: the app is on the App Store, so its badge takes the place of the email box and button */
+  .waitlist .store { display: none; }
+  .waitlist:has([value=IPhone]:checked) .fields { display: none; }
+  .waitlist:has([value=IPhone]:checked) .store { display: block; }
+  .store img { display: block; height: 64px; width: auto; }
   .waitlist input[type=email] { width: 300px; min-width: 0; flex: 1; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 6px; outline: 0; font: inherit; font-size: 18px; font-weight: 400; padding: 14px 16px; color: var(--ink); }
   .waitlist input[type=email]::placeholder { color: #6E6D69; opacity: 1; }
   .waitlist input[type=email]:focus { box-shadow: 0 0 0 3px rgba(252,82,0,.35); }
@@ -169,7 +175,8 @@
   .cookie-bar .reject { background: #FFFFFF; color: var(--ink); }
 
   @media (max-width: 640px) {
-    .waitlist { flex-direction: column; width: 100%; max-width: 420px; }
+    .waitlist { width: 100%; max-width: 420px; }
+    .waitlist .fields { flex-direction: column; width: 100%; }
     .waitlist input[type=email] { width: 100%; padding: 16px; }
     .waitlist button { padding: 16px 20px; }
     .features { gap: 64px; }
@@ -215,13 +222,16 @@
   <div class="hero-text">
     <h1>Keep your Vipassana practice alive</h1>
     <form class="waitlist" data-waitlist novalidate>
-      <label class="sr-only" for="email-top">Your email address</label>
-      <input id="email-top" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
       <div class="device" role="radiogroup" aria-label="Your phone">
         <label><input type="radio" name="device" value="Android">Android</label>
         <label><input type="radio" name="device" value="IPhone">iPhone</label>
       </div>
-      <button type="submit">Join the waitlist</button>
+      <div class="fields">
+        <label class="sr-only" for="email-top">Your email address</label>
+        <input id="email-top" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Join the waitlist</button>
+      </div>
+      <a class="store" href="https://apps.apple.com/app/id6851322167"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="192" height="64"></a>
     </form>
     <p class="status" role="status" aria-live="polite"></p>
   </div>
@@ -302,15 +312,18 @@
     <div class="sun" aria-hidden="true"></div>
     <svg viewBox="0 0 1280 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 20 480 46 700 60 C920 74 1100 34 1280 46 L1280 140 L0 140 Z" fill="#2B2238"/></svg>
     <div class="dark-section">
-      <h2>Begin with one meditation</h2>
+      <h2>Begin today</h2>
       <form class="waitlist dark" data-waitlist novalidate>
-        <label class="sr-only" for="email-bottom">Your email address</label>
-        <input id="email-bottom" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
         <div class="device" role="radiogroup" aria-label="Your phone">
           <label><input type="radio" name="device" value="Android">Android</label>
           <label><input type="radio" name="device" value="IPhone">iPhone</label>
         </div>
-        <button type="submit">Join the waitlist</button>
+        <div class="fields">
+          <label class="sr-only" for="email-bottom">Your email address</label>
+          <input id="email-bottom" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <a class="store" href="https://apps.apple.com/app/id6851322167"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="192" height="64"></a>
       </form>
       <p class="status" role="status" aria-live="polite"></p>
     </div>
